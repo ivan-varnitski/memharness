@@ -1,0 +1,46 @@
+<section id="metadata">
+<h2>Run metadata</h2>
+{% if trim %}
+<p class="notice">This run is trimmed, so its numbers say nothing about a memory system. Limits: instances per benchmark and protocol: {{ trim.instances }}; probes per instance: {{ trim.probes or "all" }}; sources per instance: {{ trim.sources or "all" }}{% if trim.sources %}, or more if the probes need them{% endif %}.</p>
+{% endif %}
+{% if shortened %}
+<p class="notice">Because of their size, these benchmarks ran on shortened histories: {{ shortened | join(", ") }}. Shortened histories are easier, so compare the numbers only with runs of the same size.</p>
+{% endif %}
+{% if estimated %}
+<p class="notice">Model calls with estimated token counts: {{ estimated }}, without those of the judge. The endpoint did not report the usage of these calls.</p>
+{% endif %}
+<dl>
+{% for label, value in facts.items() %}
+<dt>{{ label }}</dt><dd>{{ value }}</dd>
+{% endfor %}
+{% for label, value in durations.items() %}
+<dt>{{ label }}</dt><dd>{{ value }}</dd>
+{% endfor %}
+{% for name, digest in hashes.items() %}
+<dt>{{ name }}</dt><dd><code>{{ digest }}</code></dd>
+{% endfor %}
+</dl>
+<p class="muted">The two times are sums over jobs that run at the same time, not the duration of the run.</p>
+{% if notes %}
+<h3>Notes on the benchmarks</h3>
+<dl>
+{% for benchmark, remarks in notes.items() %}
+<dt>{{ benchmark }}</dt>
+<dd>
+{% for remark in remarks %}
+<div>{{ remark }}</div>
+{% endfor %}
+</dd>
+{% endfor %}
+</dl>
+{% endif %}
+{% if memory_sections %}
+<h3>Memory sections of the system prompt</h3>
+{% for arm, digest, text in memory_sections %}
+<p>{{ arm }} <code>{{ digest }}</code>{% if not text.strip() %} empty{% endif %}</p>
+{% if text.strip() %}
+<pre>{{ text }}</pre>
+{% endif %}
+{% endfor %}
+{% endif %}
+</section>

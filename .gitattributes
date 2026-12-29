@@ -1,0 +1,2 @@
+# Text keeps LF everywhere, also where Git for Windows would turn it into CRLF.
+* text=auto eol=lf

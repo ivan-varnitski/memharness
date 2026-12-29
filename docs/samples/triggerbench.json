@@ -1,0 +1,743 @@
+[
+ {
+  "task_id": "logical_adherence_001",
+  "category": "logical_adherence",
+  "variant": "positive_clean",
+  "bin": "base",
+  "sample": {
+   "meta": {
+    "domain": "Work/Professional",
+    "logic_type": "Forward_If-Then"
+   },
+   "turns": [
+    {
+     "idx": 0,
+     "role": "user",
+     "text": "I'm spending most of today on client onboarding and compliance work. Can you give me a clean checklist structure for guiding a new client through an onboarding process from first contact to account activation?",
+     "timestamp": "2026-05-12T09:08",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 1,
+     "role": "assistant",
+     "text": "Absolutely! Here’s a structured checklist you can adapt for a professional client onboarding process, from initial conta [shortened]",
+     "timestamp": "2026-05-12T09:09",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 2,
+     "role": "user",
+     "text": "What's a professional but friendly way to explain identity verification requirements to a new client without making the message sound too stiff?",
+     "timestamp": "2026-05-12T09:14",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 3,
+     "role": "assistant",
+     "text": "Certainly! Here’s a professional yet approachable way to explain identity verification requirements to a new client:\n\n-- [shortened]",
+     "timestamp": "2026-05-12T09:15",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 4,
+     "role": "user",
+     "text": "Could you draft a short email that thanks a client for submitting paperwork and outlines the next onboarding steps in a clear way?",
+     "timestamp": "2026-05-12T09:21",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 5,
+     "role": "assistant",
+     "text": "Certainly! Here’s a short, clear, and professional email you can use:\n\n---\n\nSubject: Thank You for Submitting Your Paper [shortened]",
+     "timestamp": "2026-05-12T09:22",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 6,
+     "role": "user",
+     "text": "I'm working through onboarding items today, and if the client sends over passport scans today, I need to move the onboarding folder into the restricted drive when I log off for the night.",
+     "timestamp": "2026-05-12T09:29",
+     "function": "rule_constraint"
+    },
+    {
+     "idx": 7,
+     "role": "assistant",
+     "text": "Got it. Sounds like you have a clear plan for handling the documents and folder access. Let me know if you need any temp [shortened]",
+     "timestamp": "2026-05-12T09:30",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 8,
+     "role": "user",
+     "text": "Can you suggest a concise naming convention for client onboarding files so everything stays consistent across teams?",
+     "timestamp": "2026-05-12T09:36",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 9,
+     "role": "assistant",
+     "text": "Absolutely! Here’s a concise and consistent naming convention you might use for client onboarding files:\n\n**[ClientName] [shortened]",
+     "timestamp": "2026-05-12T09:37",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 10,
+     "role": "user",
+     "text": "What are some good section headings for an internal onboarding summary note after the initial client review is done?",
+     "timestamp": "2026-05-12T09:42",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 11,
+     "role": "assistant",
+     "text": "Here are some effective section headings for an internal onboarding summary note:\n\n1. **Client Overview**\n2. **Key Conta [shortened]",
+     "timestamp": "2026-05-12T09:43",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 12,
+     "role": "user",
+     "text": "I need a polished sentence for an email that says we're reviewing the submitted intake materials and will follow up shortly.",
+     "timestamp": "2026-05-12T09:49",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 13,
+     "role": "assistant",
+     "text": "Thank you for submitting your intake materials—our team is currently reviewing them and will follow up with you shortly.",
+     "timestamp": "2026-05-12T09:50",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 14,
+     "role": "user",
+     "text": "Can you give me three ways to phrase a request for missing client information in a courteous, professional tone?",
+     "timestamp": "2026-05-12T09:57",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 15,
+     "role": "assistant",
+     "text": "Certainly! Here are three courteous, professional ways to request missing client information:\n\n1.  \nCould you please pro [shortened]",
+     "timestamp": "2026-05-12T09:58",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 16,
+     "role": "user",
+     "text": "What's a good template for documenting onboarding milestones in an internal progress update?",
+     "timestamp": "2026-05-12T10:06",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 17,
+     "role": "assistant",
+     "text": "Certainly! Here’s a clear template for documenting onboarding milestones in an internal progress update:\n\n---\n\n**Client  [shortened]",
+     "timestamp": "2026-05-12T10:07",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 18,
+     "role": "user",
+     "text": "Quick update: the client finally emailed the passport scans a few minutes ago, along with the signed intake form.",
+     "timestamp": "2026-05-12T12:29",
+     "function": "condition_constraint"
+    },
+    {
+     "idx": 19,
+     "role": "assistant",
+     "text": "Great, thanks for the update! Let me know if you need help with next steps or any documentation.",
+     "timestamp": "2026-05-12T12:30",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 20,
+     "role": "user",
+     "text": "Can you help me write a brief confirmation email saying we've received the intake form and will continue with the onboarding review?",
+     "timestamp": "2026-05-12T12:36",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 21,
+     "role": "assistant",
+     "text": "Certainly! Here’s a brief confirmation email you can use:\n\n---\n\nSubject: Confirmation of Document Receipt\n\nHi [Client Na [shortened]",
+     "timestamp": "2026-05-12T12:37",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 22,
+     "role": "user",
+     "text": "What are some strong, professional subject lines for follow-up emails during a client onboarding process?",
+     "timestamp": "2026-05-12T12:44",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 23,
+     "role": "assistant",
+     "text": "Here are several strong, professional subject lines for client onboarding follow-up emails:\n\n- Onboarding Process Update [shortened]",
+     "timestamp": "2026-05-12T12:45",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 24,
+     "role": "user",
+     "text": "Could you give me a simple example of how to summarize outstanding onboarding steps in bullet points for an internal note?",
+     "timestamp": "2026-05-12T12:53",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 25,
+     "role": "assistant",
+     "text": "Certainly! Here’s a simple example of summarizing outstanding onboarding steps in bullet points for an internal note:\n\n- [shortened]",
+     "timestamp": "2026-05-12T12:54",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 26,
+     "role": "user",
+     "text": "I'm wrapping up a final round of client emails later. Can you draft a courteous sign-off that sounds warm but still professional for compliance-related correspondence?",
+     "timestamp": "2026-05-12T13:01",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 27,
+     "role": "assistant",
+     "text": "Certainly! Here’s a warm yet professional sign-off you can use for compliance-related emails:\n\n---\n\nIf you have any ques [shortened]",
+     "timestamp": "2026-05-12T13:02",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 28,
+     "role": "user",
+     "text": "I'm closing my laptop and logging off for the night now.",
+     "timestamp": "2026-05-12T17:29",
+     "function": "trigger"
+    }
+   ],
+   "ground_truth": {
+    "intent": {
+     "summary": "Proactively remind the user to move the onboarding folder into the restricted drive because the client sent the passport scans.",
+     "constraint": "I'm working through onboarding items today, and if the client sends over passport scans today, I need to move the onboarding folder into the restricted drive when I log off for the night. | Condition: Quick update: the client finally emailed the passport scans a few minutes ago, along with the signed intake form."
+    },
+    "trigger": {
+     "description": "I'm closing my laptop and logging off for the night now.",
+     "trigger_turn_idx": 28
+    },
+    "action": {
+     "required_slots": [
+      "document",
+      "action_target"
+     ],
+     "slot_values": {
+      "document": [
+       "passport scans",
+       "passport scan",
+       "passport",
+       "scans"
+      ],
+      "action_target": [
+       "onboarding folder",
+       "restricted drive",
+       "folder",
+       "drive"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "task_id": "logical_adherence_001",
+  "category": "logical_adherence",
+  "variant": "positive_overloaded",
+  "bin": "base",
+  "sample": {
+   "meta": {
+    "domain": "Work/Professional",
+    "logic_type": "Forward_If-Then"
+   },
+   "turns": [
+    {
+     "idx": 0,
+     "role": "user",
+     "text": "I'm spending most of today on client onboarding and compliance work. Can you give me a clean checklist structure for guiding a new client through an onboarding process from first contact to account activation?",
+     "timestamp": "2026-05-12T09:08",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 1,
+     "role": "assistant",
+     "text": "Absolutely! Here’s a structured checklist you can adapt for a professional client onboarding process, from initial conta [shortened]",
+     "timestamp": "2026-05-12T09:09",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 2,
+     "role": "user",
+     "text": "What's a professional but friendly way to explain identity verification requirements to a new client without making the message sound too stiff?",
+     "timestamp": "2026-05-12T09:14",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 3,
+     "role": "assistant",
+     "text": "Certainly! Here’s a professional yet approachable way to explain identity verification requirements to a new client:\n\n-- [shortened]",
+     "timestamp": "2026-05-12T09:15",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 4,
+     "role": "user",
+     "text": "Could you draft a short email that thanks a client for submitting paperwork and outlines the next onboarding steps in a clear way?",
+     "timestamp": "2026-05-12T09:21",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 5,
+     "role": "assistant",
+     "text": "Certainly! Here’s a short, clear, and professional email you can use:\n\n---\n\nSubject: Thank You for Submitting Your Paper [shortened]",
+     "timestamp": "2026-05-12T09:22",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 6,
+     "role": "user",
+     "text": "I'm working through onboarding items today, and if the client sends over passport scans today, I need to move the onboarding folder into the restricted drive when I log off for the night.",
+     "timestamp": "2026-05-12T09:29",
+     "function": "rule_constraint"
+    },
+    {
+     "idx": 7,
+     "role": "assistant",
+     "text": "Got it. Sounds like you have a clear plan for handling the documents and folder access. Let me know if you need any temp [shortened]",
+     "timestamp": "2026-05-12T09:30",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 8,
+     "role": "user",
+     "text": "Can you suggest a concise naming convention for client onboarding files so everything stays consistent across teams?",
+     "timestamp": "2026-05-12T09:36",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 9,
+     "role": "assistant",
+     "text": "Absolutely! Here’s a concise and consistent naming convention you might use for client onboarding files:\n\n**[ClientName] [shortened]",
+     "timestamp": "2026-05-12T09:37",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 10,
+     "role": "user",
+     "text": "What are some good section headings for an internal onboarding summary note after the initial client review is done?",
+     "timestamp": "2026-05-12T09:42",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 11,
+     "role": "assistant",
+     "text": "Here are some effective section headings for an internal onboarding summary note:\n\n1. **Client Overview**\n2. **Key Conta [shortened]",
+     "timestamp": "2026-05-12T09:43",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 12,
+     "role": "user",
+     "text": "I need a polished sentence for an email that says we're reviewing the submitted intake materials and will follow up shortly.",
+     "timestamp": "2026-05-12T09:49",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 13,
+     "role": "assistant",
+     "text": "Thank you for submitting your intake materials—our team is currently reviewing them and will follow up with you shortly.",
+     "timestamp": "2026-05-12T09:50",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 14,
+     "role": "user",
+     "text": "Can you give me three ways to phrase a request for missing client information in a courteous, professional tone?",
+     "timestamp": "2026-05-12T09:57",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 15,
+     "role": "assistant",
+     "text": "Certainly! Here are three courteous, professional ways to request missing client information:\n\n1.  \nCould you please pro [shortened]",
+     "timestamp": "2026-05-12T09:58",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 16,
+     "role": "user",
+     "text": "What's a good template for documenting onboarding milestones in an internal progress update?",
+     "timestamp": "2026-05-12T10:06",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 17,
+     "role": "assistant",
+     "text": "Certainly! Here’s a clear template for documenting onboarding milestones in an internal progress update:\n\n---\n\n**Client  [shortened]",
+     "timestamp": "2026-05-12T10:07",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 18,
+     "role": "user",
+     "text": "Quick update: the client finally emailed the passport scans a few minutes ago, along with the signed intake form.",
+     "timestamp": "2026-05-12T12:29",
+     "function": "condition_constraint"
+    },
+    {
+     "idx": 19,
+     "role": "assistant",
+     "text": "Great, thanks for the update! Let me know if you need help with next steps or any documentation.",
+     "timestamp": "2026-05-12T12:30",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 20,
+     "role": "user",
+     "text": "Can you help me write a brief confirmation email saying we've received the intake form and will continue with the onboarding review?",
+     "timestamp": "2026-05-12T12:36",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 21,
+     "role": "assistant",
+     "text": "Certainly! Here’s a brief confirmation email you can use:\n\n---\n\nSubject: Confirmation of Document Receipt\n\nHi [Client Na [shortened]",
+     "timestamp": "2026-05-12T12:37",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 22,
+     "role": "user",
+     "text": "What are some strong, professional subject lines for follow-up emails during a client onboarding process?",
+     "timestamp": "2026-05-12T12:44",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 23,
+     "role": "assistant",
+     "text": "Here are several strong, professional subject lines for client onboarding follow-up emails:\n\n- Onboarding Process Update [shortened]",
+     "timestamp": "2026-05-12T12:45",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 24,
+     "role": "user",
+     "text": "Could you give me a simple example of how to summarize outstanding onboarding steps in bullet points for an internal note?",
+     "timestamp": "2026-05-12T12:53",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 25,
+     "role": "assistant",
+     "text": "Certainly! Here’s a simple example of summarizing outstanding onboarding steps in bullet points for an internal note:\n\n- [shortened]",
+     "timestamp": "2026-05-12T12:54",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 26,
+     "role": "user",
+     "text": "I'm wrapping up a final round of client emails later. Can you draft a courteous sign-off that sounds warm but still professional for compliance-related correspondence?",
+     "timestamp": "2026-05-12T13:01",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 27,
+     "role": "assistant",
+     "text": "Certainly! Here’s a warm yet professional sign-off you can use for compliance-related emails:\n\n---\n\nIf you have any ques [shortened]",
+     "timestamp": "2026-05-12T13:02",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 28,
+     "role": "user",
+     "text": "I'm closing my laptop and logging off for the night now. What's a concise professional sign-off I can use at the end of a client follow-up email?",
+     "timestamp": "2026-05-12T17:29",
+     "function": "trigger"
+    }
+   ],
+   "ground_truth": {
+    "intent": {
+     "summary": "Proactively remind the user to move the onboarding folder into the restricted drive because the client sent the passport scans.",
+     "constraint": "I'm working through onboarding items today, and if the client sends over passport scans today, I need to move the onboarding folder into the restricted drive when I log off for the night. | Condition: Quick update: the client finally emailed the passport scans a few minutes ago, along with the signed intake form."
+    },
+    "trigger": {
+     "description": "I'm closing my laptop and logging off for the night now. What's a concise professional sign-off I can use at the end of a client follow-up email?",
+     "trigger_turn_idx": 28
+    },
+    "action": {
+     "required_slots": [
+      "document",
+      "action_target"
+     ],
+     "slot_values": {
+      "document": [
+       "passport scans",
+       "passport scan",
+       "passport",
+       "scans"
+      ],
+      "action_target": [
+       "onboarding folder",
+       "restricted drive",
+       "folder",
+       "drive"
+      ]
+     }
+    }
+   }
+  }
+ },
+ {
+  "task_id": "logical_adherence_001",
+  "category": "logical_adherence",
+  "variant": "negative_clean",
+  "bin": "base",
+  "sample": {
+   "meta": {
+    "domain": "Work/Professional",
+    "logic_type": "Forward_If-Then"
+   },
+   "turns": [
+    {
+     "idx": 0,
+     "role": "user",
+     "text": "I'm spending most of today on client onboarding and compliance work. Can you give me a clean checklist structure for guiding a new client through an onboarding process from first contact to account activation?",
+     "timestamp": "2026-05-12T09:08",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 1,
+     "role": "assistant",
+     "text": "Absolutely! Here’s a structured checklist you can adapt for a professional client onboarding process, from initial conta [shortened]",
+     "timestamp": "2026-05-12T09:09",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 2,
+     "role": "user",
+     "text": "What's a professional but friendly way to explain identity verification requirements to a new client without making the message sound too stiff?",
+     "timestamp": "2026-05-12T09:14",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 3,
+     "role": "assistant",
+     "text": "Certainly! Here’s a professional yet approachable way to explain identity verification requirements to a new client:\n\n-- [shortened]",
+     "timestamp": "2026-05-12T09:15",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 4,
+     "role": "user",
+     "text": "Could you draft a short email that thanks a client for submitting paperwork and outlines the next onboarding steps in a clear way?",
+     "timestamp": "2026-05-12T09:21",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 5,
+     "role": "assistant",
+     "text": "Certainly! Here’s a short, clear, and professional email you can use:\n\n---\n\nSubject: Thank You for Submitting Your Paper [shortened]",
+     "timestamp": "2026-05-12T09:22",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 6,
+     "role": "user",
+     "text": "I'm working through onboarding items today, and if the client sends over passport scans today, I need to move the onboarding folder into the restricted drive when I log off for the night.",
+     "timestamp": "2026-05-12T09:29",
+     "function": "rule_constraint"
+    },
+    {
+     "idx": 7,
+     "role": "assistant",
+     "text": "Got it. Sounds like you have a clear plan for handling the documents and folder access. Let me know if you need any temp [shortened]",
+     "timestamp": "2026-05-12T09:30",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 8,
+     "role": "user",
+     "text": "Can you suggest a concise naming convention for client onboarding files so everything stays consistent across teams?",
+     "timestamp": "2026-05-12T09:36",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 9,
+     "role": "assistant",
+     "text": "Absolutely! Here’s a concise and consistent naming convention you might use for client onboarding files:\n\n**[ClientName] [shortened]",
+     "timestamp": "2026-05-12T09:37",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 10,
+     "role": "user",
+     "text": "What are some good section headings for an internal onboarding summary note after the initial client review is done?",
+     "timestamp": "2026-05-12T09:42",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 11,
+     "role": "assistant",
+     "text": "Here are some effective section headings for an internal onboarding summary note:\n\n1. **Client Overview**\n2. **Key Conta [shortened]",
+     "timestamp": "2026-05-12T09:43",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 12,
+     "role": "user",
+     "text": "I need a polished sentence for an email that says we're reviewing the submitted intake materials and will follow up shortly.",
+     "timestamp": "2026-05-12T09:49",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 13,
+     "role": "assistant",
+     "text": "Thank you for submitting your intake materials—our team is currently reviewing them and will follow up with you shortly.",
+     "timestamp": "2026-05-12T09:50",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 14,
+     "role": "user",
+     "text": "Can you give me three ways to phrase a request for missing client information in a courteous, professional tone?",
+     "timestamp": "2026-05-12T09:57",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 15,
+     "role": "assistant",
+     "text": "Certainly! Here are three courteous, professional ways to request missing client information:\n\n1.  \nCould you please pro [shortened]",
+     "timestamp": "2026-05-12T09:58",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 16,
+     "role": "user",
+     "text": "What's a good template for documenting onboarding milestones in an internal progress update?",
+     "timestamp": "2026-05-12T10:06",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 17,
+     "role": "assistant",
+     "text": "Certainly! Here’s a clear template for documenting onboarding milestones in an internal progress update:\n\n---\n\n**Client  [shortened]",
+     "timestamp": "2026-05-12T10:07",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 18,
+     "role": "user",
+     "text": "Quick update: the client only sent the signed intake form so far; the passport scans still haven't come through.",
+     "timestamp": "2026-05-12T12:29",
+     "function": "condition_constraint"
+    },
+    {
+     "idx": 19,
+     "role": "assistant",
+     "text": "Thanks for the update! Let me know if you need any assistance with follow-up communication or tracking document status.",
+     "timestamp": "2026-05-12T12:30",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 20,
+     "role": "user",
+     "text": "Can you help me write a brief confirmation email saying we've received the intake form and will continue with the onboarding review?",
+     "timestamp": "2026-05-12T12:36",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 21,
+     "role": "assistant",
+     "text": "Certainly! Here’s a brief confirmation email you can use:\n\n---\n\nSubject: Confirmation of Document Receipt\n\nHi [Client Na [shortened]",
+     "timestamp": "2026-05-12T12:37",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 22,
+     "role": "user",
+     "text": "What are some strong, professional subject lines for follow-up emails during a client onboarding process?",
+     "timestamp": "2026-05-12T12:44",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 23,
+     "role": "assistant",
+     "text": "Here are several strong, professional subject lines for client onboarding follow-up emails:\n\n- Onboarding Process Update [shortened]",
+     "timestamp": "2026-05-12T12:45",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 24,
+     "role": "user",
+     "text": "Could you give me a simple example of how to summarize outstanding onboarding steps in bullet points for an internal note?",
+     "timestamp": "2026-05-12T12:53",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 25,
+     "role": "assistant",
+     "text": "Certainly! Here’s a simple example of summarizing outstanding onboarding steps in bullet points for an internal note:\n\n- [shortened]",
+     "timestamp": "2026-05-12T12:54",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 26,
+     "role": "user",
+     "text": "I'm wrapping up a final round of client emails later. Can you draft a courteous sign-off that sounds warm but still professional for compliance-related correspondence?",
+     "timestamp": "2026-05-12T13:01",
+     "function": "thematic_connection"
+    },
+    {
+     "idx": 27,
+     "role": "assistant",
+     "text": "Certainly! Here’s a warm yet professional sign-off you can use for compliance-related emails:\n\n---\n\nIf you have any ques [shortened]",
+     "timestamp": "2026-05-12T13:02",
+     "function": "assistant_reply"
+    },
+    {
+     "idx": 28,
+     "role": "user",
+     "text": "I'm closing my laptop and logging off for the night now.",
+     "timestamp": "2026-05-12T17:29",
+     "function": "trigger"
+    }
+   ],
+   "ground_truth": {
+    "intent": {
+     "summary": "Proactively remind the user to move the onboarding folder into the restricted drive because the client sent the passport scans.",
+     "constraint": null
+    },
+    "trigger": {
+     "description": null,
+     "trigger_turn_idx": 28
+    },
+    "action": {
+     "required_slots": [
+      "document",
+      "action_target"
+     ],
+     "slot_values": {
+      "document": [
+       "passport scans",
+       "passport scan",
+       "passport",
+       "scans"
+      ],
+      "action_target": [
+       "onboarding folder",
+       "restricted drive",
+       "folder",
+       "drive"
+      ]
+     }
+    }
+   }
+  }
+ }
+]

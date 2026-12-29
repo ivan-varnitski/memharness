@@ -1,0 +1,85 @@
+[project]
+name = "memh"
+version = "0.1.0"
+description = "Memory Harness: does an agent's memory system beat a plain folder of files?"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Ivan Varnitski" }]
+keywords = ["agents", "benchmark", "evaluation", "llm", "mcp", "memory"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "duckdb>=2.0.1",
+    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
+    "jinja2>=3.1.6",
+    "mcp>=2.4.1",
+    "numpy>=2.5.5",
+    "openai>=3.76.1",
+    "plotly>=7.2.0",
+    "pyarrow>=27.0.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.5",
+    "starlette>=1.11.2",
+    "typer>=0.29.5",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+memh = "memh.cli:app"
+
+[project.urls]
+Repository = "https://github.com/ivan-varnitski/memharness"
+
+[project.optional-dependencies]
+semantic = [
+    "fastembed>=0.10.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/memh"]
+
+[dependency-groups]
+dev = [
+    "mypy",
+    "pytest",
+    "pytest-xdist>=3.9.0",
+    "pyyaml",
+    "ruff",
+    "types-pyyaml>=6.0.12.20261223",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short --strict-markers --import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+output-format = "concise"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "PGH", "RUF100"]
+
+[tool.ruff.lint.isort]
+# Tests import modules that do not exist yet; without this their import order changes later.
+known-first-party = ["memh"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = "pyarrow.*"  # ships no types
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Only in the extra `semantic`, which the gates do without.
+module = "fastembed.*"
+ignore_missing_imports = true

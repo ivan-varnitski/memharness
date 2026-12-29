@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+.env
+# Internal design documents, not published
+/specs/
+# Benchmark data and results
+/data/
+/runs/

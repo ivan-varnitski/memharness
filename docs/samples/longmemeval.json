@@ -1,0 +1,172 @@
+[
+  {
+    "question_id": "66f24dbb",
+    "question_type": "single-session-user",
+    "question": "What did I buy for my sister's birthday gift?",
+    "answer": "a yellow dress",
+    "question_date": "2023/05/30 (Tue) 04:48",
+    "haystack_dates": [
+      "2023/05/26 (Fri) 11:54"
+    ],
+    "haystack_session_ids": [
+      "answer_fea2e4d3"
+    ],
+    "haystack_sessions": [
+      [
+        {
+          "role": "user",
+          "content": "I'm trying to get organized and keep track of all the gifts I've bought recently. Can you help me make a list of all the occasions and gifts I've gotten for others?",
+          "has_answer": false
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help you keep track of the gifts you've bought. Let's get started!\n\nTo make a list, I'll need you to provide me with some information. Please feel free to share the following details:\n\n1. Occasions: What occasions have you bought gifts for recently? (e.g., birthdays, holidays, weddin",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "Here's a start - I've bought gifts for my sister's birthday, my mom, my neighbor Mrs. Johnson, coworkers, my best friend's baby shower, and my brother's new apartment.",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "For my sister's birthday, I got her a yellow dress and a pair of earrings to match.",
+          "has_answer": true
+        }
+      ]
+    ],
+    "answer_session_ids": [
+      "answer_fea2e4d3"
+    ]
+  },
+  {
+    "question_id": "4b24c848",
+    "question_type": "knowledge-update",
+    "question": "How many tops have I bought from H&M so far?",
+    "answer": "five",
+    "question_date": "2023/10/20 (Fri) 18:28",
+    "haystack_dates": [
+      "2023/08/11 (Fri) 16:44",
+      "2023/09/30 (Sat) 22:38"
+    ],
+    "haystack_session_ids": [
+      "answer_2cec623b_1",
+      "answer_2cec623b_2"
+    ],
+    "haystack_sessions": [
+      [
+        {
+          "role": "user",
+          "content": "I'm planning to go to the mall this weekend, can you remind me what stores are near H&M?",
+          "has_answer": false
+        },
+        {
+          "role": "assistant",
+          "content": "I'd be happy to help! However, I'm a large language model, I don't have access to specific mall layouts or store locations in real-time. But I can suggest a few options to help you find the information you're looking for:\n\n1. **Check the mall's website or directory**: You can visit the website of th",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "I'll try the mall's website first. By the way, I'm thinking of buying some more tops from H&M this weekend, do you know if they have any promotions or sales going on?",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "I've already bought three tops from H&M, I'm really loving their summer collection. Do you know if they have a loyalty program or rewards card that I can sign up for?",
+          "has_answer": true
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I'm planning to go to the mall this weekend and was wondering if there are any sales or promotions going on at H&M or Sephora that I should know about. By the way, I've already got five tops from H&M so far, and I'm thinking of getting a few more.",
+          "has_answer": true
+        },
+        {
+          "role": "assistant",
+          "content": "Mall trip! I'd be happy to help you with that!\n\nAs for H&M, I've checked their website and social media, and here are some promotions you might want to take advantage of:\n\n1. **Buy One, Get One 50% Off** on select tops and dresses. This is a great deal, considering you already have five tops from H&",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "I'm also thinking of checking out that new thrift store near my work, The Vault. Do you have any info on them, like their business hours or any upcoming events?",
+          "has_answer": false
+        },
+        {
+          "role": "assistant",
+          "content": "The Vault thrift store! I'm happy to help you with that!\n\nAs a digital AI assistant, I don't have direct access to specific business information or real-time updates about local stores. However, I can suggest a few ways to find the information you're looking for:\n\n1. **Check their website or social ",
+          "has_answer": false
+        }
+      ]
+    ],
+    "answer_session_ids": [
+      "answer_2cec623b_1",
+      "answer_2cec623b_2"
+    ]
+  },
+  {
+    "question_id": "09ba9854_abs",
+    "question_type": "multi-session",
+    "question": "How much will I save by taking the bus from the airport to my hotel instead of a taxi?",
+    "answer": "The information provided is not enough. You did not mention how much will the bus take.",
+    "question_date": "2023/05/28 (Sun) 06:58",
+    "haystack_dates": [
+      "2023/05/25 (Thu) 16:04",
+      "2023/05/26 (Fri) 07:07"
+    ],
+    "haystack_session_ids": [
+      "answer_96c743d0_abs_2",
+      "answer_96c743d0_abs_1"
+    ],
+    "haystack_sessions": [
+      [
+        {
+          "role": "user",
+          "content": "I'm planning a trip to Japan and I'm trying to finalize my travel plans. Can you help me find the best way to get from the airport to my hotel in Tokyo?",
+          "has_answer": false
+        },
+        {
+          "role": "assistant",
+          "content": "Tokyo can be a bit overwhelming, especially when it comes to navigating the transportation system. But don't worry, I'd be happy to help you figure out the best way to get from the airport to your hotel.\n\nThere are two major airports in Tokyo: Narita International Airport (NRT) and Haneda Airport (H",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "I'm flying into Narita International Airport. My hotel is in the Shinjuku district, and I'm arriving on a Friday afternoon.",
+          "has_answer": false
+        },
+        {
+          "role": "assistant",
+          "content": "Narita Airport is about 60-70 km (37-43 miles) east of central Tokyo, so you'll need to plan your transportation accordingly.\n\nConsidering you're staying in the Shinjuku district, here are some options to get to your hotel:\n\n**1. Narita Express (N'EX) Train**\n\n* Cost: ¥3,020 (around $28 USD) one way",
+          "has_answer": false
+        }
+      ],
+      [
+        {
+          "role": "user",
+          "content": "I'm planning a trip to Japan and need some help with my itinerary. I've booked a hotel in Tokyo, but I'm not sure what the best way is to get there from the airport. Do you have any recommendations?",
+          "has_answer": false
+        },
+        {
+          "role": "assistant",
+          "content": "Japan! You're in for an amazing adventure!\n\nGetting from the airport to your hotel in Tokyo can be a bit overwhelming, especially if it's your first time in Japan. Don't worry, I'm here to help. There are several options to get to Tokyo from the airport, and I'll outline them for you:\n\n**Narita Airp",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "I was thinking of taking the train, but my friend told me it's not the only option.",
+          "has_answer": false
+        },
+        {
+          "role": "user",
+          "content": "By the way, I was told that taking a taxi from the airport to my hotel would cost around $60, which is a bit pricey for me.",
+          "has_answer": true
+        }
+      ]
+    ],
+    "answer_session_ids": [
+      "answer_96c743d0_abs_2",
+      "answer_96c743d0_abs_1"
+    ]
+  }
+]

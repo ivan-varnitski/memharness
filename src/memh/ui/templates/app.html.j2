@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ screens[screen] }} · Memory Harness</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/theme.js"></script>
+</head>
+<body data-screen="{{ screen }}">
+<div class="shell">
+  <nav class="nav" aria-label="Main">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Memory Harness{% if models and models.get("demo") %}<span class="badge" data-tip="All runs, questions and numbers are invented.">Demo</span>{% endif %}</div>
+{% for name, title in screens.items() %}
+    <a class="nav-link" href="/{{ name }}"{% if name == screen %} aria-current="page"{% endif %}>{{ title }}{% if name == "live" %} <span class="badge num" id="nav-live" hidden></span>{% endif %}</a>
+{% endfor %}
+    <div class="nav-foot">
+{% if models %}
+      <ul class="row small nav-models">
+{% for role, title, about in [("agent", "Agent", "Answers the questions."), ("judge", "Judge", "Labels the answers. Always another model than the agent.")] if models[role] %}
+{% set model = models[role] %}
+{% set tone = "good" if model.ok else "bad" %}
+        <li class="row row-tight" data-tip="{{ about }} {{ "Reached at" if model.ok else "Cannot be reached at" }} {{ model.at }}."><span class="dot" data-tone="{{ tone }}" style="--tone:var(--color-{{ tone }})"></span>{{ title }} <span class="mono muted">{{ model.name }}</span></li>
+{% endfor %}
+      </ul>
+{% endif %}
+      <span class="segmented" role="radiogroup" aria-label="Theme" id="theme"></span>
+    </div>
+  </nav>
+  <noscript><p class="notice notice-warn">This page needs JavaScript. Switch it on for this address, then load the page again.</p></noscript>
+  <main class="page" id="main" tabindex="-1">
+{%- if problem %}
+<div class="panel empty"><h1 class="display">{{ heading }}</h1><p class="muted">{{ problem }}</p>{% if screen == "runs" %}<a class="button" href="/new">New run</a>{% else %}<a class="button" href="/runs">All runs</a>{% endif %}</div>
+{%- endif -%}
+  </main>
+</div>
+<div class="popover" id="pop" role="tooltip" hidden></div>
+<script type="application/json" id="state">{{ state }}</script>
+<script src="/static/metrics.js"></script>
+<script src="/static/core.js"></script>
+<script src="/static/trace.js"></script>
+{% if has_script %}
+<script src="/static/{{ screen }}.js"></script>
+{% endif %}
+</body>
+</html>

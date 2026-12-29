@@ -1,0 +1,13 @@
+{% from "macros.html.j2" import data_table %}
+<section id="native">
+<h2>Published metrics</h2>
+<p>Native scores never decide the verdict. Compare the arms with each other, not with cited numbers.</p>
+<p class="muted">A cell shows the value, its {{ level }} bootstrap interval in brackets, and n, the number of probes that count for the metric{% if by_instance %}, or of instances for MEMTRACK{% endif %}. Grey numbers rest on fewer than {{ small_n }} probes{% if by_instance %} or instances{% endif %}.</p>
+{% for one in tables %}
+<p>{{ one.label }}</p>
+{{ data_table(one.table.caption, one.table.header, one.table.rows) }}
+{% if one.judges %}
+<p class="muted">Judge: {{ one.judges | join(", ") }}</p>
+{% endif %}
+{% endfor %}
+</section>

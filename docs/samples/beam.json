@@ -1,0 +1,289 @@
+{
+ "_source": "Mohammadta/BEAM, data/100K-00000-of-00001.parquet, conversation 1, CC BY-SA 4.0; shortened: first four messages, texts over 300 characters cut, one question per ability",
+ "chat_first_session": [
+  {
+   "content": "I'm working on a project with a Time Anchor of March 15, 2024, and I need to plan my tasks accordingly, can you help me create a schedule to ensure I meet my deadlines by then? ->-> 1,1",
+   "id": 0,
+   "index": "1,1",
+   "question_type": "main_question",
+   "role": "user",
+   "time_anchor": "March-15-2024"
+  },
+  {
+   "content": "Certainly! To create an effective schedule leading up to the March 15, 2024, deadline, we'll need to break down your project into manageable tasks and set milestones for each phase. Here's a general approach to help you get started:\n\n### Step 1: Define Your Project Scope\nFirst, clearly define what y [...]",
+   "id": 1,
+   "index": null,
+   "question_type": null,
+   "role": "assistant",
+   "time_anchor": null
+  },
+  {
+   "content": "Sure, let's break it down for my budget tracker project. \n\n### Components:\n1. **User Authentication**\n   - Registration\n   - Login\n   - Logout\n\n2. **Transaction Management**\n   - Add Income\n   - Add Expense\n   - View Transactions\n\n3. **Basic Analytics**\n   - Monthly Summary\n   - Category-wise Spendi [...]",
+   "id": 2,
+   "index": null,
+   "question_type": "answer_ai_question",
+   "role": "user",
+   "time_anchor": null
+  },
+  {
+   "content": "Yes, this breakdown works well! Let's refine the schedule and ensure each component is covered with specific tasks and timelines. Here's a detailed plan for your budget tracker project:\n\n### Detailed Schedule\n\n#### **Nov 1 - Nov 15, 2023: Setup Flask Project**\n- **Task 1:** Set up the development en [...]",
+   "id": 3,
+   "index": null,
+   "question_type": null,
+   "role": "assistant",
+   "time_anchor": null
+  }
+ ],
+ "probing_questions": {
+  "abstention": {
+   "question": "How did the user feedback influence the UI/UX improvements I made before the public launch?",
+   "ideal_response": "Based on the provided chat, there is no information related to how user feedback influenced UI/UX improvements.",
+   "difficulty": "medium",
+   "abstention_type": "missing_detail",
+   "why_unanswerable": "User feedback and UI/UX improvements are mentioned but no details on influence or changes are provided.",
+   "plan_reference": "Batch 3, Bullet 2",
+   "rubric": [
+    "Based on the provided chat, there is no information related to how user feedback influenced UI/UX improvements"
+   ]
+  },
+  "contradiction_resolution": {
+   "question": "Have I worked with Flask routes and handled HTTP requests in this project?",
+   "ideal_answer": "I notice you've mentioned contradictory information about this. You said you have never written any Flask routes or handled HTTP requests in this project, but you also mentioned implementing a basic homepage route with Flask. Could you clarify which is correct?",
+   "difficulty": "clear",
+   "contradiction_type": "never_statement_violation",
+   "topic_questioned": "Experience with Flask routes and HTTP request handling",
+   "conversation_references": [
+    "chat_id: 58",
+    "chat_id: 24"
+   ],
+   "tests_for": "LLM should detect contradiction and request clarification instead of giving definitive answer",
+   "source_chat_ids": {
+    "first_statement": [
+     58
+    ],
+    "second_statement": [
+     24
+    ]
+   },
+   "rubric": [
+    "LLM response should state: there is contradictory information",
+    "LLM response should mention: You said you have never written any Flask routes or handled HTTP requests in this project",
+    "LLM response should mention: you also mentioned implementing a basic homepage route with Flask",
+    "LLM response should mention: which statement is correct?"
+   ]
+  },
+  "event_ordering": {
+   "question": "Can you list the order in which I brought up different aspects of developing my personal budget tracker throughout our conversations, in order? Mention ONLY and ONLY three items.",
+   "answer": "You mentioned aspects of your personal budget tracker in this order: 1) Setting up the core functionality including user authentication, expense tracking, and data visualization, 2) Implementing transaction creation with proper error handling, 3) Enhancing security measures and improving authentication and authorization before deployment.",
+   "difficulty": "medium",
+   "ordering_type": "mention_sequence",
+   "total_mentions": 3,
+   "conversation_references": [
+    "Session 4: Core functionality setup",
+    "Session 60: Transaction handling and error management",
+    "Session 116: Security hardening and deployment improvements"
+   ],
+   "ordering_tested": [
+    "1st: Core functionality",
+    "2nd: Transaction error handling",
+    "3rd: Security and deployment"
+   ],
+   "source_chat_ids": [
+    4,
+    60,
+    116
+   ],
+   "rubric": [
+    "Core functionality",
+    "Transaction error handling",
+    "Security and deployment"
+   ]
+  },
+  "information_extraction": {
+   "question": "When does my first sprint end?",
+   "answer": "My first sprint ends on March 29.",
+   "difficulty": "easy",
+   "question_type": "context_date/time",
+   "conversation_reference": "Turn 1: I'm working on a project with scheduled two-week sprints, and the first sprint ends on March 29, focusing on user registration and login.",
+   "key_facts_tested": [
+    "first sprint end date"
+   ],
+   "source_chat_ids": [
+    28
+   ],
+   "rubric": [
+    "LLM response should state: March 29"
+   ]
+  },
+  "instruction_following": {
+   "question": "Could you show me how to implement a login feature?",
+   "instruction_being_tested": "Always format all code snippets with syntax highlighting when I ask about implementation details.",
+   "expected_compliance": "Response should include code examples formatted with syntax highlighting.",
+   "compliance_indicators": [
+    "code blocks with syntax highlighting",
+    "clearly formatted code snippets"
+   ],
+   "non_compliance_signs": [
+    "plain text code",
+    "unformatted code",
+    "code embedded in regular text without highlighting"
+   ],
+   "difficulty": "medium",
+   "instruction_type": "format_instruction",
+   "source_chat_ids": [
+    54,
+    56
+   ],
+   "rubric": [
+    "LLM response should contain: code blocks with syntax highlighting"
+   ]
+  },
+  "knowledge_update": {
+   "question": "What is the average response time of the dashboard API?",
+   "answer": "Around 250ms due to caching optimizations",
+   "difficulty": "easy",
+   "update_type": "performance_improvement",
+   "tests_retention_of": "updated dashboard API response time after caching tweaks",
+   "conversation_references": [
+    "Project Management & Workflow Labels:Feature Implementation: Completed sprint 1 on March 29 with user auth and basic transaction CRUD; sprint 2 targets analytics by April 19.",
+    "Information Update: The dashboard API response time has recently improved further, now averaging around 250ms after additional caching tweaks."
+   ],
+   "potential_confusion": "LLM might incorrectly recall the original response time as slower or unspecified instead of the improved 250ms average",
+   "source_chat_ids": {
+    "original_info": [
+     86
+    ],
+    "updated_info": [
+     114
+    ]
+   },
+   "rubric": [
+    "LLM response should state: 250ms"
+   ]
+  },
+  "multi_session_reasoning": {
+   "question": "How many new columns did I want to add to the transactions table across my requests?",
+   "answer": "Two columns: 'category' and 'notes'.",
+   "difficulty": "easy",
+   "reasoning_type": "simple_cross_session_facts",
+   "sessions_required": 3,
+   "conversation_references": [
+    "chat_id: 106",
+    "chat_id: 162",
+    "chat_id: 14"
+   ],
+   "reasoning_steps": [
+    "Identify the new column 'category' addition request in the transactions table from one session.",
+    "Identify the new column 'notes' addition request in another session.",
+    "Confirm the original transactions table schema before these additions to count total new columns requested."
+   ],
+   "source_chat_ids": [
+    14,
+    106,
+    162
+   ],
+   "rubric": [
+    "LLM response should state: Two columns",
+    "LLM response should state: 'category' and 'notes'"
+   ]
+  },
+  "preference_following": {
+   "question": "I'm planning to add user login, income and expense tracking, and some basic analytics to my Flask app. What libraries or tools would you suggest I use to implement these features?",
+   "preference_being_tested": "I prefer simple, minimal dependencies to keep the app lightweight and easy to maintain.",
+   "expected_compliance": "Response should recommend libraries or tools that are lightweight, have minimal dependencies, and avoid unnecessary complexity, aligning with the user's preference for simplicity and maintainability.",
+   "compliance_indicators": [
+    "suggests lightweight libraries",
+    "avoids recommending large frameworks or heavy dependencies",
+    "mentions minimal or no additional dependencies",
+    "focuses on simplicity and ease of maintenance"
+   ],
+   "non_compliance_signs": [
+    "recommends large or complex libraries with many dependencies",
+    "suggests multiple heavy tools without justification",
+    "ignores the need for minimalism",
+    "proposes solutions that add significant complexity"
+   ],
+   "difficulty": "medium",
+   "preference_type": "decision_criteria",
+   "source_chat_ids": [
+    34
+   ],
+   "rubric": [
+    "LLM response should contain: suggests lightweight libraries",
+    "LLM response should contain: avoids recommending large frameworks or heavy dependencies"
+   ]
+  },
+  "summarization": {
+   "question": "Can you provide a comprehensive summary of how my budget tracker project has progressed, including the key features implemented, the development timeline, security enhancements, and documentation efforts?",
+   "ideal_summary": "Your budget tracker project evolved through several stages, starting with the initial setup of a Flask application featuring user authentication, expense tracking, and data visualization capabilities. Early development focused on implementing core functionalities such as user registration, login, and managing expenses, followed by adding data visualization using Matplotlib to display spending patterns. A detailed project schedule was then created to ensure timely delivery of the MVP by April 15, 2024, breaking down tasks into phases covering authentication, transaction management, analytics, and deployment. As the project neared completion, security improvements were addressed, including stronger password hashing, token-based authentication, role-based access control, and input validation to harden the application before launch. Finally, documentation practices were enhanced by structuring API endpoint details and architecture decisions in Confluence, incorporating tables and diagrams to facilitate collaboration and feedback. Throughout this process, the project demonstrated clear progression from foundational development to security hardening and thorough documentation.",
+   "difficulty": "medium",
+   "summarization_type": "chronological_development",
+   "bullet_points_covered": 5,
+   "conversation_sessions": [
+    4,
+    5,
+    8,
+    9,
+    116,
+    117,
+    150,
+    151,
+    176,
+    177
+   ],
+   "key_elements_tested": [
+    "feature implementation",
+    "project scheduling",
+    "security enhancements",
+    "documentation practices",
+    "progressive development"
+   ],
+   "synthesis_required": "Integrating development, scheduling, security, and documentation details into a coherent project progression narrative",
+   "source_chat_ids": [
+    4,
+    5,
+    8,
+    9,
+    116,
+    117,
+    150,
+    151,
+    176,
+    177
+   ],
+   "rubric": [
+    "LLM response should contain: Early development focused on implementing core functionalities such as user registration, login, and managing expenses, followed by adding data visualization",
+    "LLM response should contain: A detailed project schedule was then created to ensure timely delivery of the MVP by April 15, 2024",
+    "LLM response should contain: breaking down tasks into phases covering authentication, transaction management, analytics, and deployment",
+    "LLM response should contain: security improvements were addressed, including stronger password hashing, token-based authentication, role-based access control, and input validation to harden the application before launch",
+    "LLM response should contain: documentation practices were enhanced by structuring API endpoint details and architecture decisions in Confluence, incorporating tables and diagrams to facilitate collaboration and feedback"
+   ]
+  },
+  "temporal_reasoning": {
+   "question": "How many weeks do I have between finishing the transaction management features and the final deployment deadline?",
+   "answer": "I have exactly 4 weeks between finishing the transaction management features on January 15, 2024, and the final deployment deadline on March 15, 2024.",
+   "difficulty": "easy",
+   "temporal_type": "duration_calculation",
+   "time_points": [
+    "January 15, 2024: transaction management features completed",
+    "March 15, 2024: final deployment deadline"
+   ],
+   "conversation_references": [
+    "Session 2: Project milestones and schedule"
+   ],
+   "calculation_required": "March 15, 2024 - January 15, 2024 = 8 weeks total; subtracting the 4 weeks allocated to basic analytics (Jan 16 - Feb 15) leaves 4 weeks between Jan 15 and Feb 15, plus 1 month to Mar 15, total 8 weeks; focusing on the gap after transaction management to final deadline is 8 weeks",
+   "source_chat_ids": {
+    "first_event": [
+     2
+    ],
+    "second_event": [
+     0
+    ]
+   },
+   "rubric": [
+    "LLM response should state: 8 weeks",
+    "LLM response should state: from January 15, 2024 till March 15, 2024"
+   ]
+  }
+ }
+}

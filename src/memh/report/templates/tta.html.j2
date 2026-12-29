@@ -1,0 +1,13 @@
+{% from "macros.html.j2" import data_table %}
+<section id="tta">
+<h2>Time to answerable</h2>
+<p class="muted">How soon after a source arrives an arm can answer a probe from it. The same question is asked at several offsets, counted in seconds from the arrival. The memory was asked while it could still be working, without waiting for it to finish.</p>
+{% for part in parts %}
+<h3>{{ part.title }}</h3>
+{{ part.chart }}
+{{ data_table(part.summary.caption, part.summary.header, part.summary.rows) }}
+{{ data_table(part.false_statements.caption, part.false_statements.header, part.false_statements.rows) }}
+{% endfor %}
+<p class="muted">The charts and the “By” columns show the share of probes and repeats with a correct answer at that offset or an earlier one. The median is the time by which half of them had their first correct answer. It is “not reached” if it falls on a probe that was never answered correctly. A repeat of a probe is left out if one of its attempts failed or has no judgment.</p>
+<p class="muted">“3 of 41” means that 3 of 41 answers were false statements. An abstention is no false statement here and is not among the answers: the memory may not know the source yet. A stale value, one that the source had already replaced, is a false statement. If nothing was pending any more, the later offsets repeat the last answer, so one false statement can count at several offsets.</p>
+</section>

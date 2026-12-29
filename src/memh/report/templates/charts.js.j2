@@ -1,0 +1,55 @@
+// Draws the charts of the panels whenever these have a width: a hidden element has none.
+(() => {
+  const dark = matchMedia("(prefers-color-scheme: dark)"), narrow = matchMedia("(max-width: 40rem)");
+  const panels = document.querySelector("#panels");
+
+  // A CSS colour as rgb(...). Plotly cannot read variables or light-dark().
+  function colour(css) {
+    panels.style.outlineColor = css;
+    const found = getComputedStyle(panels).outlineColor;
+    panels.style.outlineColor = "";
+    return found;
+  }
+
+  function draw() {
+    if (!panels.clientWidth) return;
+    const config = {
+      displaylogo: false,
+      showSendToCloud: false,
+      modeBarButtonsToRemove: ["select2d", "lasso2d"],
+      displayModeBar: narrow.matches ? false : "hover", // on a phone it would cover the legend
+    };
+    const page = colour("var(--color-raised)"), text = colour("var(--color-ink)"), line = colour("var(--line)");
+    for (const script of panels.querySelectorAll("script[data-chart]")) {
+      const { data, layout } = JSON.parse(script.textContent);
+      const target = document.getElementById(script.dataset.chart);
+      target.style.height = layout.height + "px";
+      layout.width = target.clientWidth; // drawn again, Plotly would keep the width from before
+      for (const trace of data) trace.marker.color = colour(`var(--${trace.marker.color})`);
+      layout.paper_bgcolor = layout.plot_bgcolor = "rgba(0, 0, 0, 0)";
+      layout.font = { color: text, family: getComputedStyle(panels).fontFamily };
+      Object.assign(layout.hoverlabel, { bgcolor: page, bordercolor: line, font: { color: text } });
+      for (const axis of [layout.xaxis, layout.yaxis]) {
+        Object.assign(axis, { gridcolor: line, linecolor: line, zerolinecolor: line });
+      }
+      if (layout.width < 800 && layout.xaxis.type === "log") {
+        // Plotly does not keep the labels apart here, as on paper: only 1, 2 and 5 have one, on a phone over a wide
+        // range only powers of 10.
+        const values = data.flatMap(trace => trace.x);
+        const ratio = values.reduce((a, b) => Math.max(a, b), 0) / values.reduce((a, b) => Math.min(a, b), Infinity);
+        layout.xaxis.dtick = narrow.matches && ratio > 100 ? 1 : "D2";
+      }
+      Plotly.react(target, data, layout, config);
+    }
+  }
+
+  dark.addEventListener("change", draw);
+  narrow.addEventListener("change", draw);
+  // After report.js, which moves the panels into their tab and, for printing, onto the page.
+  document.addEventListener("DOMContentLoaded", () => {
+    let width = 0;
+    new ResizeObserver(() => { if (panels.clientWidth !== width) { width = panels.clientWidth; draw(); } }).observe(panels);
+    addEventListener("beforeprint", draw);
+    addEventListener("afterprint", draw);
+  });
+})();

@@ -1,0 +1,16 @@
+{% from "macros.html.j2" import data_table %}
+<section id="benchmarks">
+<h2>Benchmarks</h2>
+{% if unjudged %}
+<p class="notice">Finished attempts that are not judged: {{ unjudged }}. Accuracy leaves them out.</p>
+{% endif %}
+<p class="muted">The repeats repeat the answering of each probe, not the saving of memories.</p>
+{% if composite %}
+{{ data_table(composite.caption, composite.header, composite.rows) }}
+<p class="muted">The composite is the mean accuracy over all benchmarks of an arm; each benchmark counts the same. A verdict compares only the benchmarks that both arms have results for, so its numbers can differ.</p>
+{% endif %}
+{% for table in tables %}
+{{ data_table(table.caption, table.header, table.rows) }}
+{% endfor %}
+<p class="muted">Accuracy is the mean over probes of the share of judged repeats that are right. Tokens and turns are medians over probes of the mean per probe. The days of PM-Bench need no judge and count as judged probes. Their accuracy is one F1 score over all days together, not the mean of a score per day: twice the number of right choices, divided by that number plus the wrong and the missed choices.</p>
+</section>

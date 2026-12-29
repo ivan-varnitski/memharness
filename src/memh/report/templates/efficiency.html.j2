@@ -1,0 +1,17 @@
+{% from "macros.html.j2" import data_table %}
+<section id="efficiency">
+<h2>Efficiency</h2>
+<p class="muted">What an arm needs to answer one probe: the tokens the agent's model read and wrote, and the turns it took. Each probe counts once, with the mean over its repeats.</p>
+<h3>Tokens per probe</h3>
+{{ tokens }}
+{% if zeros %}
+<p class="notice">Values of 0 tokens that are left out of this chart, because a logarithmic axis has no place for 0: {{ zeros }}. The tables count them.</p>
+{% endif %}
+<h3>Turns per probe</h3>
+{{ turns }}
+<p class="muted">A box holds the middle half of the probes, and the line in it is the median. The thin lines reach to the farthest probes within 1.5 times the length of the box; probes beyond them are single points. Within a benchmark, the arms stand in the order of the legend. With few probes, the ends of a box can differ a little from the quartiles in the table, because the chart calculates them in another way.</p>
+{% for table in tables %}
+{{ data_table(table.caption, table.header, table.rows) }}
+{% endfor %}
+<p class="muted">“25 to 75%” is the range of the middle half of the probes. “From memory” is the share of the input tokens that memory results take up when they first enter the prompt. It is estimated from the length of the text. Later turns send the results again, which this share does not count.</p>
+</section>

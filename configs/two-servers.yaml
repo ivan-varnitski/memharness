@@ -1,0 +1,21 @@
+# A tiny trial with the agent on one server and the judge on another. Its numbers mean nothing.
+# `memh smoke` does the same for a single server. Replace the addresses and the model names, then:
+#   uv run memh fetch-data --config configs/two-servers.yaml
+#   uv run memh run configs/two-servers.yaml --dry-run
+#   uv run memh run configs/two-servers.yaml
+run_name: two-servers
+models:
+  agent: { base_url: http://AGENT-HOST:4000/v1, model: AGENT }
+  judge: { base_url: http://127.0.0.1:11434/v1, model: JUDGE }
+  gen: { base_url: http://127.0.0.1:11434/v1, model: JUDGE }
+arms:
+  - { type: folder, variant: raw }
+  - { type: folder, variant: curated }
+benchmarks:
+  locomo: {}
+  memconflict: { personas: 2, n_per_type: 1 }
+  hipporag: { datasets: [musique], n: 10 }
+repeats: 1
+concurrency: 1    # raise it if the agent's server answers several requests at once
+seed: 0
+trim: { instances: 1, probes: 2, sources: 5 }    # remove this for real results

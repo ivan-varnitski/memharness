@@ -1,0 +1,8 @@
+{% from "macros.html.j2" import data_table %}
+<section id="categories">
+<h2>Accuracy by category</h2>
+<p class="muted">A cell shows the accuracy, its {{ level }} Wilson interval in brackets, and n, the number of probes. The days of PM-Bench have a bootstrap interval instead, because their accuracy is an F1 score. Grey numbers rest on fewer than {{ small_n }} probes.</p>
+{% for table in tables %}
+{{ data_table(table.caption, table.header, table.rows) }}
+{% endfor %}
+</section>

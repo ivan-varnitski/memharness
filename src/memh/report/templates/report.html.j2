@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ run_name }} – {{ run_id }}</title>
+{% for style in styles %}
+<style>
+{{ style }}
+</style>
+{% endfor %}
+<style>
+{% include "report.css.j2" %}
+</style>
+</head>
+<body data-screen="report" data-stored>
+<main class="page" id="main" tabindex="-1"></main>
+<div class="board-scroll" id="panels">
+<h1>{{ run_name }} <small>{{ run_id }}</small></h1>
+{% for panel in panels if panel %}
+{{ panel }}
+{% endfor %}
+</div>
+<div class="popover" id="pop" role="tooltip" hidden></div>
+<script type="application/json" id="state">{{ state }}</script>
+{% for script in scripts %}
+<script>
+{{ script }}
+</script>
+{% endfor %}
+{% if plotly_js %}
+<script>{{ plotly_js }}</script>
+<script>
+{% include "charts.js.j2" %}
+</script>
+{% endif %}
+</body>
+</html>

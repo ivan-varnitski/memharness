@@ -1,0 +1,47 @@
+{% from "macros.html.j2" import data_table %}
+<section id="compare">
+<h2>Compared with {{ other_id }}</h2>
+<p class="muted">Differences are this run minus the other, on probes that both runs answered. The intervals are {{ level }} confidence intervals, and “All” weighs each benchmark the same.</p>
+{% if judges %}
+<div class="notice">
+{% for run, run_id in judges %}
+<p>The judge of {{ run }} ({{ run_id }}) did not pass the validation for every benchmark, so the numbers that rest on its judgments are not reliable.</p>
+{% endfor %}
+</div>
+{% endif %}
+{% for pair in pairs %}
+{% set delta = pair.delta %}
+{% if pair.table.rows %}
+{{ data_table(pair.table.caption, pair.table.header, pair.table.rows, text_columns=(0, 1, 7), strong_rows=pair.composite_rows) }}
+{% else %}
+<p>{{ pair.table.caption }}: no metric can be compared.</p>
+{% endif %}
+<p class="muted">{{ delta.matched }} probes compared.
+{% if delta.changed %}
+Left out because the question or gold answer changed: {{ delta.changed }}.
+{% endif %}
+{% if delta.only_this %}
+Only in this run: {{ delta.only_this }}.
+{% endif %}
+{% if delta.only_other %}
+Only in the other run: {{ delta.only_other }}.
+{% endif %}
+</p>
+{% else %}
+<p>The runs have no arm in common.</p>
+{% endfor %}
+{% for run, run_id, arms in unpaired if arms %}
+<p>Arms that only {{ run }} ({{ run_id }}) has: {{ arms | join(", ") }}.</p>
+{% endfor %}
+{% if differences or datasets %}
+<h3>The runs also differ in</h3>
+<ul>
+{% for name, mine, theirs in differences %}
+<li>{{ name }}: {{ mine }} in this run, {{ theirs }} in the other</li>
+{% endfor %}
+{% if datasets %}
+<li>Datasets: {{ datasets | join(", ") }}</li>
+{% endif %}
+</ul>
+{% endif %}
+</section>

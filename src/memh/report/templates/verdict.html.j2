@@ -1,0 +1,31 @@
+{% from "macros.html.j2" import data_table %}
+<section id="verdict">
+<h2>Verdict</h2>
+{% if problems %}
+<div class="notice" id="judge-unvalidated">
+<p><strong>judge_unvalidated</strong>: the judge did not pass the validation for every benchmark, so the numbers that rest on its judgments are not reliable.</p>
+{% for problem in problems %}
+<p>{{ problem }}</p>
+{% endfor %}
+</div>
+{% endif %}
+{% for card in cards %}
+<article class="verdict" data-arm="{{ card.verdict.arm }}" data-outcome="{{ card.verdict.outcome }}">
+<h3>{{ card.verdict.arm }}: <span class="outcome">{{ card.verdict.outcome }}</span></h3>
+{% if card.verdict.reasons %}
+<ul>
+{% for reason in card.verdict.reasons %}
+<li>{{ reason }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{{ data_table(card.verdict.arm ~ " against the better folder for each metric", card.header, card.rows, text_columns=(0, 1, 2, 4, 9), strong_rows=card.composite_rows) }}
+</article>
+{% else %}
+{% if has_system %}
+<p>No verdict has been decided for this run.</p>
+{% else %}
+<p>This run has no system under test, so there is no verdict.</p>
+{% endif %}
+{% endfor %}
+</section>

@@ -1,0 +1,28 @@
+{% from "macros.html.j2" import data_table %}
+<section id="internalization">
+<h2>Internalization</h2>
+<p class="muted">What it took to fill the memory of an arm with the sources, before any probe was asked. These numbers never decide the verdict.</p>
+{% if price_problem == "missing" %}
+<p class="notice">No cost is shown, because no price file is configured for this run.</p>
+{% elif price_problem == "unusable" %}
+<p class="notice">No cost is shown, because the configured price file cannot be read or is not valid.</p>
+{% endif %}
+{% for table in tables %}
+{{ data_table(table.caption, table.header, table.rows) }}
+{% endfor %}
+<p class="muted">Tokens are input plus output. Agent tokens are those of the agent's own model; background tokens are those that the memory system reported for its models. Filling is the time it took to hand over the sources. Waiting is the time until the memory system reported that nothing was pending, or until the time limit was reached. Both are sums over all instances, and they depend on the hardware. “Still pending” is what the memory system had not finished at the end. “Sources out of steps” counts the sources for which the agent used up its steps while saving.</p>
+<p class="muted">Instances of native protocols are left out, because they receive the same sources again.</p>
+{% if with_offsets %}
+<p class="muted">Where the time to answerable was measured, “Waiting” leaves out the time in which the memory was already working between the offsets, so it can be too low there.</p>
+{% endif %}
+{% if with_environment %}
+<p class="muted">In benchmarks in which the agent acts in an environment, every repeat fills a memory of its own, and the numbers are sums over the repeats.</p>
+{% endif %}
+{% if with_pmbench %}
+<p class="muted">In PM-Bench the agent saves memories while it answers, so that work is part of the efficiency numbers and not of these.</p>
+{% endif %}
+{% if by_model %}
+{{ data_table(by_model.caption, by_model.header, by_model.rows, text_columns=(0, 1, 2, 3)) }}
+<p class="muted">GPU-seconds are the sum of those that were reported.{% if not price_problem %} A cost is “unknown” if a model has no price, or if it is priced by GPU-second and not all of them were reported. An arm's cost is unknown if that of any model it used is.{% endif %}</p>
+{% endif %}
+</section>

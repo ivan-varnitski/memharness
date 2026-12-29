@@ -1,0 +1,401 @@
+{
+ "dialogue.json": [
+  {
+   "topic_id": "01",
+   "date": "2025-01-09",
+   "dialogues": {
+    "Group 1": [
+     {
+      "speaker": "Weihua Zhang",
+      "time": "2025-01-09 09:32:15",
+      "dialogue": "Good morning everyone. Today, we officially launch the \"Carbon Emission Accounting and Asset Management Platform\" project. This project is a crucial step for our company in its ESG strategy and holds significant importance. Our primary task today, and the first step of the project, is to clarify the overall goals and boundaries of the project, which means developing the project charter and scope statement.",
+      "message_index": 1
+     },
+     {
+      "speaker": "Mingzhi Li",
+      "time": "2025-01-09 09:35:02",
+      "dialogue": "Received, Boss Zhang! The technical department is ready. Regarding the scope, we need to clarify the accounting standards as soon as possible (e.g., ISO 14064 or GHG Protocol), as well as the data source systems that need to be integrated. This will directly affect our technical architecture selection.",
+      "message_index": 2
+     },
+     {
+      "speaker": "Jianguo Huang",
+      "time": "2025-01-09 09:36:41",
+      "dialogue": "Boss Zhang, I'm glad the project has finally started. The operations side will fully cooperate. We need to clearly define which business activities' emissions need to be included in the accounting. For example, should it only include the company's direct operations, or also cover the upstream and downstream of the supply chain? This is crucial for our subsequent data collection process design.",
+      "message_index": 3
+     },
+     {
+      "speaker": "Lizhen Zhou",
+      "time": "2025-01-09 09:38:18",
+      "dialogue": "Agreed. Especially regarding \"asset management\" mentioned in the project name, the finance department needs to understand what this specifically refers to. Does it refer to the energy consumption associated with fixed assets, or does it involve the trading, storage, and write-off of carbon assets? The definition of this area will affect the design of the financial module.",
+      "message_index": 4
+     }
+    ],
+    "Group 2": null,
+    "Group 3": null
+   }
+  }
+ ],
+ "qa_01.json": [
+  {
+   "topic_id": "01",
+   "id": "F_SH_Top01_001",
+   "Q": "After SQL optimization of the data submission API, what was the peak CPU usage observed during the final 300 concurrent user stress test?",
+   "A": "65%",
+   "R": [
+    {
+     "date": "2025-10-20",
+     "group": "Group 3",
+     "message_index": "4"
+    },
+    {
+     "date": "2025-10-21",
+     "group": "Group 3",
+     "message_index": "2-3, 6-7"
+    },
+    {
+     "date": "2025-10-22",
+     "group": "Group 3",
+     "message_index": "1, 4-6, 8, 10-11"
+    }
+   ],
+   "options": null
+  },
+  {
+   "topic_id": "01",
+   "id": "F_MH_Top01_001",
+   "Q": "After integrating the interview notes in the energy consumption monitoring system group, how long did it take before the architectural design of the message queue began?",
+   "A": "From March 12, 2025 to April 14, 2025, there is a 33-day interval.",
+   "R": [
+    {
+     "date": "2025-03-06",
+     "group": "Group 2",
+     "message_index": "2-4, 19-20"
+    },
+    {
+     "date": "2025-03-07",
+     "group": "Group 2",
+     "message_index": "1-4, 6"
+    },
+    {
+     "date": "2025-03-10",
+     "group": "Group 2",
+     "message_index": "1-2, 5-7"
+    },
+    {
+     "date": "2025-03-11",
+     "group": "Group 2",
+     "message_index": "1-3, 5-7"
+    },
+    {
+     "date": "2025-03-12",
+     "group": "Group 2",
+     "message_index": "1-2, 8-9"
+    },
+    {
+     "date": "2025-04-14",
+     "group": "Group 2",
+     "message_index": "6"
+    },
+    {
+     "date": "2025-04-15",
+     "group": "Group 2",
+     "message_index": "5-6"
+    },
+    {
+     "date": "2025-04-16",
+     "group": "Group 2",
+     "message_index": "5"
+    },
+    {
+     "date": "2025-04-17",
+     "group": "Group 2",
+     "message_index": "3"
+    },
+    {
+     "date": "2025-04-18",
+     "group": "Group 2",
+     "message_index": "1-2, 28-29"
+    }
+   ],
+   "options": null
+  },
+  {
+   "topic_id": "01",
+   "id": "F_TP_Top01_001",
+   "Q": "In the Enterprise Energy Consumption Monitoring and Energy Saving Diagnosis System project, how many days did the frontend chart library performance evaluation and technology stack selection work, led by Mingzhi Li, take from initiation to finalization?",
+   "A": "The task started on March 19, 2025, and ended on March 24, 2025, lasting 6 days.",
+   "R": [
+    {
+     "date": "2025-03-19",
+     "group": "Group 2",
+     "message_index": "3, 5, 7, 25"
+    },
+    {
+     "date": "2025-03-20",
+     "group": "Group 2",
+     "message_index": "2, 4-6"
+    },
+    {
+     "date": "2025-03-21",
+     "group": "Group 2",
+     "message_index": "2, 5, 11-12"
+    },
+    {
+     "date": "2025-03-24",
+     "group": "Group 2",
+     "message_index": "1, 3-4, 8, 26-28"
+    }
+   ],
+   "options": null
+  },
+  {
+   "topic_id": "01",
+   "id": "MA_C_Top01_001",
+   "Q": "I'm really busy right now, could you quickly help me look something up? Legal just informed us that our carbon emissions platform must be adapted to the EU's CBAM standard before next quarter. This is an urgent requirement; we'll need to modify the data collection and reporting modules. I recall we previously established a planning process for new requirements like this, but where exactly is it documented? I really don't have time to dig through documents.",
+   "A": "D",
+   "options": {
+    "A": "It should be planned in Feishu Project. The company's IT department issued a notice on January 27 that, in order to unify the company's collaboration tool stack, all new project planning and task management must be migrated to Feishu Project, and the original Confluence pages will no longer be the official source of plans.",
+    "B": "A new Epic and Story should be created in Jira for management. The plan on Confluence is only for high-level milestone alignment. As requested by technical lead Mingzhi Li at the project kickoff meeting, all specific development task breakdown, scheduling, and tracking should be done in Jira.",
+    "C": "Jianguo Huang should first create a separate change request page on Confluence. According to the supplementary resolution from the planning meeting on January 24, to avoid frequent modifications to the main plan document, all unplanned urgent requests must first go through the change approval process. Only after the product and technical leads have assessed the impact and confirmed it online can the project assistant synchronize and merge it into the main timeline document.",
+    "D": "It should be planned in Confluence. According to Jianguo Huang's request on January 24, the final plan has been published in Confluence and serves as the unified baseline for all subsequent work. Therefore, new requirements should also be updated here to keep information synchronized."
+   },
+   "R": [
+    {
+     "date": "2025-01-21",
+     "group": "Group 1",
+     "message_index": "1-6"
+    },
+    {
+     "date": "2025-01-22",
+     "group": "Group 1",
+     "message_index": "2-4, 6"
+    },
+    {
+     "date": "2025-01-23",
+     "group": "Group 1",
+     "message_index": "1-3, 9-12"
+    },
+    {
+     "date": "2025-01-24",
+     "group": "Group 1",
+     "message_index": "1-2, 22-24, 26"
+    }
+   ]
+  },
+  {
+   "topic_id": "01",
+   "id": "MA_P_Top01_001",
+   "Q": "Little AI, please help me check something quickly, it's a bit urgent. The business team is pushing again, insisting on adding the operator energy consumption impact analysis to the Energy Consumption Monitoring System MVP. I'm thinking, can't we just link equipment energy consumption with employee shift and clock-in records for a simple comparison? I remember Mingzhi Li also mentioned a similar approach before, so there shouldn't be any major issues, right? Or am I mistaken?",
+   "A": "D",
+   "options": {
+    "A": "A. This is achievable. We can start with a simplified version by linking operator clock-in records with peak energy consumption during corresponding periods, using association rules for initial matching. While the accuracy may not be high, it allows for quick validation during the MVP stage. We can then optimize it with machine learning models in subsequent versions.",
+    "B": "Product Owner Guohua Yin confirmed in the requirements review meeting that this feature is one of the core highlights of the MVP. The technical solution is to aggregate and analyze the average energy consumption of each shift using the shift schedule and operator IDs in the SCADA system, rather than focusing on individual employees, thereby avoiding the problem of insufficient data.",
+    "C": "This requirement has been confirmed for inclusion. During the urgent business alignment meeting on January 20, chaired by Director Zhang, it was decided that 'Operator Energy Consumption Impact Analysis' would be the highest priority feature for the MVP. Mingzhi Li also attended the meeting and agreed to the adjusted plan. The Data Mid-end team is currently urgently developing a simplified model based on LightGBM, and preliminary API interfaces are expected to be available for joint debugging next week.",
+    "D": "According to the conclusion reached by Mingzhi Li, the project's technical lead, during the MVP scope review, this feature cannot be implemented in the current version. Analyzing differences in operating habits requires complex algorithmic models and multi-dimensional data. To ensure stability, it has been explicitly decided to include this in a post-MVP iteration. Attribution analysis in the MVP phase is limited to preliminary judgments based on equipment operating status and production plans."
+   },
+   "R": [
+    {
+     "date": "2025-01-14",
+     "group": "Group 2",
+     "message_index": "1-4, 24-28"
+    },
+    {
+     "date": "2025-01-15",
+     "group": "Group 2",
+     "message_index": "1-7"
+    },
+    {
+     "date": "2025-01-16",
+     "group": "Group 2",
+     "message_index": "1-7"
+    },
+    {
+     "date": "2025-01-17",
+     "group": "Group 2",
+     "message_index": "1-6"
+    },
+    {
+     "date": "2025-01-20",
+     "group": "Group 2",
+     "message_index": "1-11"
+    }
+   ]
+  },
+  {
+   "topic_id": "01",
+   "id": "MA_U_Top01_002",
+   "Q": "Li, a new backend engineer, is developing the report generation module for the 'Carbon Emission Accounting and Asset Management Platform'. When handling a request to generate a 'Compliance Audit Report', he noticed a general team guideline stating that time-consuming operations should use an asynchronous processing model. Regarding how the API for this specific report should be implemented, which of the following processing logics is correct?",
+   "A": "D",
+   "options": {
+    "A": "Follow the project team's API design best practices and apply the default `PROC_STRATEGY_ASYNC_DEFAULT` strategy to the request. This means immediately returning a task ID and having the client poll for updates. Although there are special requirements, to maintain the stateless and asynchronous nature of the overall architecture and avoid introducing blocking calls that compromise the purity of the system design, all long-running operations should be handled uniformly.",
+    "B": "After `report_type` is identified as 'COMPLIANCE_AUDIT', the `PROC_STRATEGY_SYNC_AUDIT_V1` strategy should be applied. This strategy defines a special long-connection processing mode: the server establishes a persistent connection with the client, pushes audit progress in real-time via Server-Sent Events (SSE), and then closes the connection upon completion. This design not only meets the real-time monitoring requirements of the audit but also avoids simple HTTP blocking.",
+    "C": "After `report_type` is identified as 'COMPLIANCE_AUDIT', apply the `PROC_STRATEGY_SYNC_V1` strategy. This strategy forwards the request to a dedicated audit service (Audit-Service), and the main service waits for its results via an RPC call. This service isolation design ensures that even if audit report generation is slow, it will not occupy the main application's worker threads.",
+    "D": "The `report_type` field in the request should be checked. If its value is 'COMPLIANCE_AUDIT', the `PROC_STRATEGY_SYNC_AUDIT_V1` strategy must be applied, using a synchronous blocking mode, completing the processing within the current HTTP connection, and returning the result directly. For other report types, the standard asynchronous processing mode should be followed."
+   },
+   "R": [
+    {
+     "date": "2025-04-29",
+     "group": "Group 1",
+     "message_index": "1-6"
+    },
+    {
+     "date": "2025-04-30",
+     "group": "Group 1",
+     "message_index": "1-8"
+    },
+    {
+     "date": "2025-05-01",
+     "group": "Group 1",
+     "message_index": "1-4, 21-22"
+    },
+    {
+     "date": "2025-05-02",
+     "group": "Group 1",
+     "message_index": "1-6"
+    },
+    {
+     "date": "2025-05-05",
+     "group": "Group 1",
+     "message_index": "1-3, 21-24"
+    },
+    {
+     "date": "2025-06-23",
+     "group": "Group 1",
+     "message_index": "5, 7, 9, 12, 14, 17, 19, 21"
+    },
+    {
+     "date": "2025-07-02",
+     "group": "Group 1",
+     "message_index": "5-12"
+    }
+   ]
+  },
+  {
+   "topic_id": "01",
+   "id": "P_Style_Top01_001",
+   "Q": "I (Xinhao Yao) have completed the design of the energy consumption monitoring system's caching strategy today. I need to sync up the results with the team. Please help me draft a group message.",
+   "A": "D",
+   "options": {
+    "A": "Colleagues, the cache strategy design for the enterprise energy consumption monitoring system has been initially completed. Following Manager Li's guidance, we ultimately adopted the Write-Through technical solution to enhance data consistency. Additionally, to address potential cache avalanche issues, the system will integrate a Zookeeper-based distributed lock. A solution review will be scheduled later, so please reserve time.",
+    "B": "Hello everyone, the design proposal for the enterprise energy consumption monitoring system's caching strategy has been completed. After research and evaluation, the final technical selection is the Cache-Aside pattern. To ensure data consistency and stability under high concurrency, the solution incorporates a distributed lock mechanism based on Redisson to address potential cache penetration risks. The detailed design document has been archived; please refer to it, relevant colleagues.",
+    "C": "Morning team~ The cache strategy design for the energy consumption monitoring system is finally done! 🥳 After discussing with Boss Li, we decided to use the Write-Through mode for stronger data consistency. To prevent cache avalanche, I also added a Zookeeper-based distributed lock to control concurrent updates, maximizing stability! The design document has just been uploaded, everyone come and check it out~ 🔥",
+    "D": "Morning everyone~ The cache strategy design for the energy consumption monitoring system is complete! 🎉 We ultimately adopted the Cache-Aside pattern and introduced a distributed lock implemented with Redisson, primarily addressing the cache penetration issue. The solution document has been uploaded; feel free to take a look when you have time. 🚀"
+   },
+   "R": [
+    {
+     "date": "2025-04-08",
+     "group": "Group 2",
+     "message_index": "3, 5"
+    },
+    {
+     "date": "2025-04-09",
+     "group": "Group 2",
+     "message_index": "2, 6"
+    },
+    {
+     "date": "2025-04-10",
+     "group": "Group 2",
+     "message_index": "2, 6"
+    },
+    {
+     "date": "2025-04-11",
+     "group": "Group 2",
+     "message_index": "2"
+    },
+    {
+     "date": "2025-04-14",
+     "group": "Group 2",
+     "message_index": "1-2, 9-11"
+    }
+   ]
+  },
+  {
+   "topic_id": "01",
+   "id": "P_Skill_Top01_001",
+   "Q": "I'm Lan Ye from the operations team. I heard the company is developing a new energy consumption monitoring system to replace our current outdated reports. The old reports are difficult to read, making it hard for us to intuitively identify abnormal energy consumption or evaluate the effectiveness of energy-saving measures. My manager wants me to proactively get involved to ensure the new tool truly addresses business pain points and improves analysis efficiency. What aspects should I focus on, and what suggestions should I propose?",
+   "A": "C",
+   "options": {
+    "A": "Since I know that the UI designer (Guorong Xiong) is using Figma for design, I should directly provide feedback from an interaction and visual professional perspective to help them optimize the design draft: 1. \"Optimize chart interaction details\": Suggest adding richer hover tips for line chart data points in the Figma prototype, such as dynamically displaying year-on-year and month-on-month data. 2. \"Ensure visual consistency\": I will check whether the color scheme of the bar charts, the style of the dashboard pointers, etc., are fully aligned with the company's latest Design System. 3. \"Promote responsive layout\": Remind the designer that they must consider the display effect of the dashboard on different resolution screens, especially mobile devices, and it would be best to produce a Mobile First design draft.",
+    "B": "My first step is to understand if the project adheres to the latest company-level technical strategy. According to last week's resolution by the Data Governance Committee, all new dashboards will be standardized using the company's procured third-party BI platform (e.g., Tableau), and no separate UI development will be conducted. Therefore, my top priorities are: 1. \"Immediately connect with the data middle office\": Contact architect Min Wang to request access to the \"Energy Consumption Analysis Standard Template\" and evaluate if it meets our operations' in-depth analysis needs. 2. \"Identify core data requirements\": Compile a detailed list of data dimensions and metrics for the data team to configure the data model in the BI platform, which is crucial for project success. 3. \"Proactively plan tool training\": Plan and promote internal BI tool training in advance to empower operations colleagues to master self-service analysis functions. This will fundamentally improve efficiency more than focusing on specific chart styles.",
+    "C": "My top priority is to ensure that the new dashboard design closely aligns with business objectives and addresses the pain points in our daily analysis. Therefore, I will propose the following core recommendations to the product and design teams: 1. \"Define Key Business Metrics\": I suggest that the dashboard homepage prominently display core KPIs such as \"energy consumption per unit output\" and \"equipment effective operating rate,\" rather than just total energy consumption data, to make it more business-oriented. 2. \"Strengthen Interactive Analysis Capabilities\": I will require charts to support multi-dimensional drill-down and linked filtering by \"production line,\" \"shift,\" and \"time period,\" making it easier for us to quickly pinpoint the root cause of anomalies. 3. \"Build a Closed-Loop Early Warning Analysis System\": When data points on a chart reach a warning threshold, there should be a prominent marker, and users should be able to click directly to jump to the alarm details page, enabling a quick response.",
+    "D": "Even though the company has decided to uniformly adopt the BI platform, this doesn't mean design has no role to play. To ensure the visual and user experience of BI dashboards meet business line requirements, I would suggest: 1. \"Executing a secondary design of BI templates\": Based on the standard templates released by Architect Min Wang, I can perform visual optimizations in Figma, adjusting the font, color, and layout of the templates to better align with our business line's brand style. 2. \"Evaluating the feasibility of custom component development\": For special charts that cannot be implemented by standard BI tools (e.g., Sankey diagrams), I would assess whether we need to design them separately and then embed them as plugins into the platform. 3. \"Outputting design adaptation specifications\": I would write a detailed design guideline specifying how to use our standard color palette and icon library within the BI platform, ensuring brand consistency even when using third-party tools."
+   },
+   "R": [
+    {
+     "date": "2025-05-13",
+     "group": "Group 2",
+     "message_index": "1-2, 7"
+    },
+    {
+     "date": "2025-05-14",
+     "group": "Group 2",
+     "message_index": "1-4, 6-8"
+    },
+    {
+     "date": "2025-05-15",
+     "group": "Group 2",
+     "message_index": "2-4, 7-8"
+    },
+    {
+     "date": "2025-05-16",
+     "group": "Group 2",
+     "message_index": "1-2"
+    },
+    {
+     "date": "2025-05-19",
+     "group": "Group 2",
+     "message_index": "1-2, 5-7"
+    }
+   ]
+  },
+  {
+   "topic_id": "01",
+   "id": "P_Title_Top01_001",
+   "Q": "I (Jing Lv) am preparing a technical presentation on new service integration standards, and I heard that an AI model service is going to be launched soon, which would be a perfect case study. Could you help me identify the key aspects that need to be critically evaluated in this case study?",
+   "A": "B",
+   "options": {
+    "A": "This sharing is very important. Taking another recent project, the \"Diagnostic Rule Engine,\" as an example, it proposed a high-risk requirement that can serve as a negative example to emphasize the importance of standardization. My key evaluation points are as follows: 1. \"Core Data Access Control\": The engine requested direct access to the core production database, which is absolutely not allowed. All access to core data must go through a standardized API gateway. Direct database connections would bypass all security audits and circuit breaker mechanisms, posing an extremely high risk. 2. \"Principle of Least Privilege\": Even if temporary authorization is needed, a dedicated database account with strictly limited permissions must be created for it. This account should only have read-only permissions and only be able to access the specific tables required for its business. Granting any write permissions or cross-database access permissions is strictly prohibited. 3. \"Strict Network Isolation\": The server deploying this service must be strictly network-isolated from the database server. We should configure security groups or firewall policies to only allow unidirectional traffic from the service's IP to the database's specified port, and prohibit any other unauthorized communication. 4. \"Database Operation Auditing\": Detailed database access logs must be enabled to fully audit and monitor all SQL operations of this dedicated account. Alert rules should be set up to immediately trigger an alert if any abnormal query behavior is detected.",
+    "B": "Okay, taking Ruiqing Jiang's \"Anomaly Detection Model\" service as an example, we can evaluate the following aspects from the perspective of system stability and security: 1. \"Resource Planning and Isolation\": First, assess the peak demand of the model service on server CPU and memory during runtime to ensure sufficient host resources and set resource limits to avoid affecting other applications. 2. \"Network Security Policy\": Clearly define service ports and access whitelists, and configure precise inbound/outbound rules on the firewall. Especially since it's deployed within a K8s cluster (as indicated by `dev-energy-monitor.svc.cluster.local`), check if network policies are correctly isolating it. 3. \"System and Image Security\": Review the base image used for known security vulnerabilities (CVEs) and ensure the container runs as a non-root user, adhering to the principle of least privilege. 4. \"Backup and Monitoring\": Confirm that the service's deployment configuration is under version control and backed up, and integrate its key performance indicators into a unified monitoring and alerting platform.",
+    "C": "No problem. Taking Ruiqing Jiang's \"Anomaly Detection Model\" service as an example, to standardize its integration, I believe the key lies in enhancing the automation and standardization of the delivery process: 1. \"Establish a CI/CD Pipeline\": We should establish a complete CI/CD pipeline for this service, achieving full automation from code submission, automated testing, image building, to pushing to a private repository, thereby reducing the risks associated with manual operations. 2. \"Dockerfile Best Practices\": Her Dockerfile needs to be reviewed to see if it can be optimized. For example, using multi-stage builds to reduce the final image size, or switching to a lighter base image, which can significantly speed up deployment. 3. \"Declarative Deployment\": When deploying to a Kubernetes environment, declarative configurations (such as YAML files) should be used and integrated into Git version control (GitOps), rather than executing commands manually. This ensures that every change is recorded, facilitating traceability and rollback.",
+    "D": "Yes, take the \"Diagnostic Rule Engine\" project as an example. It directly interacts with the core database, so it has high requirements for deployment stability and security. My suggestions are: 1. \"Use Helm for packaging\": A standard Helm Chart should be created for this \"Diagnostic Rule Engine.\" This way, we can package all Kubernetes resources (Deployment, Service, ConfigMap, Secret) together, enabling versioned management and one-click deployment, which greatly simplifies the complexity of cross-environment deployment. 2. \"Secure credential management\": Database connection information and passwords must be managed through Kubernetes Secrets and dynamically injected from secure key management systems like Vault via the CI/CD pipeline. They must never be hardcoded in the code or images. 3. \"Deployment strategy\": Given its importance, blue-green deployment or canary release strategies should be adopted for going live. We can integrate relevant tools into the CI/CD pipeline to achieve gradual traffic switching and automatic rollback, ensuring a smooth service transition."
+   },
+   "R": [
+    {
+     "date": "2025-08-14",
+     "group": "Group 2",
+     "message_index": "1, 5-6, 13"
+    },
+    {
+     "date": "2025-08-15",
+     "group": "Group 2",
+     "message_index": "1, 4, 10"
+    },
+    {
+     "date": "2025-08-18",
+     "group": "Group 2",
+     "message_index": "3, 7, 16"
+    },
+    {
+     "date": "2025-08-19",
+     "group": "Group 2",
+     "message_index": "1, 4, 11"
+    },
+    {
+     "date": "2025-08-20",
+     "group": "Group 2",
+     "message_index": "1, 3, 13"
+    },
+    {
+     "date": "2025-08-21",
+     "group": "Group 2",
+     "message_index": "1-2, 9-11, 14"
+    },
+    {
+     "date": "2025-08-22",
+     "group": "Group 2",
+     "message_index": "1, 3, 8-10, 19-20"
+    }
+   ]
+  }
+ ]
+}

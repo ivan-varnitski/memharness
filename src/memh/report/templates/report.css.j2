@@ -1,0 +1,72 @@
+/* What the stored file has beside the styles of the interface: its frame, its panels, and how it is printed. */
+main:empty { display: none; } /* until the script draws, or without JavaScript */
+body > #panels { flex: none; width: 100%; padding: 0 var(--space-5); overflow: visible; }
+/* The script moves the panels into their tab, so they are not shown for a moment before; but if it does not run, they are. */
+@media (scripting: enabled) { body > #panels { animation: held 2s; } }
+@keyframes held { from, to { visibility: hidden; } }
+main #panels { padding: 0 var(--space-5); border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-surface); }
+main #panels > h1 { display: none; } /* the tabs have the name above them */
+main #panels > h1 + section { margin-top: 0; }
+
+/* The panels look as they did before there were tabs. `revert` undoes what app.css says of plain elements. */
+#panels {
+  --line: light-dark(#d8dce2, #383d45); --muted: light-dark(#5c6470, #9aa3ae); --warn: light-dark(#9a5b00, #e0a144); --good: light-dark(#1a7f37, #4ac262); --bad: light-dark(#c0222c, #ff7b72);
+  --s1: light-dark(#257de0, #338ced); --s2: light-dark(#f47230, #e76624); --s3: light-dark(#00b894, #00a888); --s4: light-dark(#f2a600, #d28e05); --s5: light-dark(#ee7fac, #e24d8b); --s6: light-dark(#008a17, #0aac23); --s7: light-dark(#6a4ce2, #9887ef); --s8: light-dark(#ec4647, #eb6263);
+  font: 15px/1.5 system-ui, sans-serif; overflow-wrap: anywhere;
+  > * { max-width: 76rem; margin-inline: auto; }
+  h1, h2, h3, p, ul { margin-block: revert; line-height: revert; text-wrap: revert; }
+  ul { padding: revert; list-style: revert; }
+  select, input { font: revert; }
+  h1 small { display: block; font-size: 1rem; font-weight: normal; color: var(--muted); }
+  section { margin-block: 2.5rem; }
+  dl { display: grid; grid-template-columns: fit-content(45%) 1fr; gap: 0 1rem; margin: revert; }
+  dt, .muted, .small { color: var(--muted); }
+  .small { font-size: inherit; }
+  dd { margin: 0; }
+  pre { white-space: pre-wrap; }
+  .notice { display: block; border-left: 4px solid var(--warn); border-radius: 0; background: none; font-size: inherit; padding: .5rem .8rem; }
+  .notice p { margin: .2rem 0; }
+  .verdict { --outcome: var(--muted); border: 1px solid var(--line); border-left: 4px solid var(--outcome); border-radius: 4px; margin: 1.5rem 0; padding: 0 1rem; }
+  .verdict[data-outcome="WIN"] { --outcome: var(--good); }
+  .verdict[data-outcome="LOSS"] { --outcome: var(--bad); }
+  .verdict[data-outcome="WITHHELD"] { --outcome: var(--warn); }
+  .outcome { color: var(--outcome); }
+  .chart { height: revert; } /* the script sets it; without JavaScript there is no chart and no blank box */
+  .scroll { overflow-x: auto; margin: 1.5rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  caption { text-align: left; font-weight: 600; padding-bottom: .4rem; }
+  th, td { border-bottom: 1px solid var(--line); padding: .35rem .45rem; text-align: right; }
+  th.text, td.text { text-align: left; }
+  tr.strong { font-weight: 600; }
+  .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+  .failure { border-bottom: 1px solid var(--line); padding: .4rem 0; }
+  .failure summary { cursor: pointer; }
+  .failure .share { color: var(--muted); margin-left: .8rem; }
+  .failure .arm { border-left: 2px solid var(--line); margin: 1rem 0; padding-left: .8rem; }
+  .failure .kept { white-space: pre-wrap; }
+  .failure dd { margin-bottom: .3rem; }
+}
+
+/* On paper all parts stand one below the other. report.js draws them and sets `data-print` just before, and the lines
+   and charts are measured then, on the screen. So the width is a fixed one, which fits A4 and Letter. */
+@page { margin: 10mm; }
+:root[data-print] {
+  color-scheme: light; print-color-adjust: exact;
+  body, .board, .board-side, .board-list, .board-report { display: block; height: auto; min-height: 0; }
+  .page { width: 700px; margin: 0; padding: 0; overflow: visible; }
+  .board-panel, .board-scroll, .table { overflow: visible; }
+  .board-side > * + *, .board-list > * + *, .board-report > * + * { margin-top: var(--space-3); }
+  [data-part]::before { content: attr(data-part); display: block; margin: var(--space-6) 0 var(--space-3); font-size: var(--text-display); font-weight: var(--weight-bold); break-after: avoid; }
+  .segmented, .popover, .link { display: none; }
+  #panels { padding: 0; border: 0; }
+}
+@media print {
+  body { display: block; height: auto; background: none; }
+  tr, .step, .feed-item, .chart, .strip { break-inside: avoid; }
+  h2, h3, caption, .panel-head { break-after: avoid; }
+  #panels {
+    .scroll { overflow: visible; }
+    table { font-size: .6rem; white-space: normal; overflow-wrap: break-word; }
+    th, td { padding: .25rem; }
+  }
+}

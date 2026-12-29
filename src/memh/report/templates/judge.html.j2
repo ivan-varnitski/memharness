@@ -1,0 +1,24 @@
+{% from "macros.html.j2" import data_table %}
+<section id="judge">
+<h2>Judge</h2>
+{% if withheld %}
+<div class="notice">
+<p>The verdict is withheld, because the judge did not pass a validation for every benchmark.</p>
+{% if not_validated %}
+<p>Not validated, although there are results: {{ not_validated | join(", ") }}.</p>
+{% endif %}
+</div>
+{% endif %}
+<p class="muted">The judge is tested on answers of known truth. False accepts are wrong answers that it called correct; false rejects are gold answers that it did not call correct. It passes for a benchmark with at most {{ max_false_accept }} false accepts and at most {{ max_false_reject }} false rejects.</p>
+{% if validations %}
+{{ data_table(validations.caption, validations.header, validations.rows, text_columns=(0, 1, 2, 5)) }}
+{% endif %}
+{% if agreement %}
+{{ data_table(agreement.caption, agreement.header, agreement.rows) }}
+<p class="muted">Agreement is the share of the answers labelled by a person to which the judge gave the same label.</p>
+{% elif has_labels %}
+<p>There are human labels, but none for an answer that the judge has labelled too.</p>
+{% else %}
+<p>Nobody has checked the judge by hand. <code>memh audit-sample</code> exports answers to label, and <code>memh audit-import</code> reads the labels.</p>
+{% endif %}
+</section>

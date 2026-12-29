@@ -1,0 +1,121 @@
+{# The text of an element with the class `kept` keeps its line breaks, so no blanks around it.
+   The script searches the elements with the class `searched`. #}
+{% macro kept_list(name, texts) %}
+<dt>{{ name }}</dt>
+{% for text in texts %}
+<dd class="kept">{{ text }}</dd>
+{% endfor %}
+{% endmacro %}
+<section id="failures">
+<h2>Where the arms disagree</h2>
+<p class="notice">This list holds text of the benchmarks, some of which may not be passed on, so do not publish the report with it.</p>
+<p class="muted">The probes on which the arms have different shares of right answers. The details of an arm are those of its first wrong repeat, or of its first repeat if all are right.</p>
+{% for name, listed, total in left_out %}
+<p>{{ name }}: only {{ listed }} of its {{ total }} probes are listed, those with the largest difference between two arms.</p>
+{% endfor %}
+<div class="filters" hidden>
+{% for name, label, values in choices %}
+<label>{{ label }} <select data-filter="{{ name }}">
+<option value="">All</option>
+{% for value in values %}
+<option value="{{ value }}">{{ value }}</option>
+{% endfor %}
+</select></label>
+{% endfor %}
+<label>Search <input type="search" placeholder="Question, answer or probe ID"></label>
+</div>
+<p class="count" role="status">{{ entries | length }} of {{ entries | length }} entries shown</p>
+{% for entry in entries %}
+{% set failure = entry.failure %}
+<details class="failure" data-benchmark="{{ failure.benchmark }}" data-category="{{ failure.category }}" data-tags="{{ failure.trust_tags | join(" ") }}" data-right="{{ entry.right | join(" ") }}" data-wrong="{{ entry.wrong | join(" ") }}">
+<summary>{{ failure.benchmark }}, {{ failure.category }}: {{ failure.question | truncate(100, true, "…") }}
+{% for one in entry.answers %}
+<span class="share">{{ one.answer.arm }} {{ one.right }} of {{ one.answer.repeats }}</span>
+{% endfor %}
+</summary>
+<dl>
+<dt>Probe ID</dt>
+<dd class="searched">{{ failure.probe_id }}</dd>
+<dt>Question</dt>
+<dd class="kept searched">{{ failure.question }}</dd>
+{% if failure.unanswerable %}
+<dt>Gold answer</dt>
+<dd>The question cannot be answered.</dd>
+{% else %}
+{{ kept_list("Gold answers", failure.gold_answers) }}
+{% endif %}
+{% if failure.evidence %}
+{{ kept_list("Evidence", failure.evidence) }}
+{% endif %}
+</dl>
+{% for one in entry.answers %}
+{% set answer = one.answer %}
+<div class="arm">
+<strong>{{ answer.arm }}</strong> <span class="muted">repeat {{ answer.repeat }}</span>
+<dl>
+<dt>Answer</dt>
+<dd class="kept searched">{{ answer.answer }}</dd>
+<dt>Status</dt>
+<dd>{{ answer.status }}</dd>
+<dt>Label</dt>
+<dd>{{ answer.label }}</dd>
+<dt>Judge's reason</dt>
+<dd class="kept">{{ answer.rationale }}</dd>
+{{ kept_list("Citations", answer.citations or ["none"]) }}
+{% if answer.alternatives %}
+{{ kept_list("Alternatives", answer.alternatives) }}
+{% endif %}
+</dl>
+{% if one.trace_missing %}
+<p class="muted">The trace is missing.</p>
+{% elif not answer.tools %}
+<p class="muted">No tool calls.</p>
+{% else %}
+<details>
+<summary>Tool calls: {% if answer.tools | length < answer.tools_total %}the last {{ answer.tools | length }} of {% endif %}{{ answer.tools_total }}</summary>
+{% for call in answer.tools %}
+<p><strong>{{ call.tool }}</strong>{% if call.is_error %} (error){% endif %} <code class="kept">{{ call.args }}</code></p>
+<div class="kept">{{ call.result }}</div>
+{% endfor %}
+</details>
+{% endif %}
+</div>
+{% endfor %}
+{% for arm in entry.unjudged %}
+<p class="muted">{{ arm }}: no judged answer</p>
+{% endfor %}
+</details>
+{% endfor %}
+<script>
+(() => {
+  const section = document.querySelector("#failures");
+  const filters = section.querySelector(".filters"), count = section.querySelector(".count");
+  const choices = [...filters.querySelectorAll("select")], search = filters.querySelector("input");
+  const entries = [...section.querySelectorAll(".failure")].map(node => ({
+    node,
+    text: [...node.querySelectorAll(".searched")].map(one => one.textContent).join("\n").toLowerCase(),
+  }));
+
+  // A category may hold blanks; the tags and the arms are lists separated by blanks.
+  function matches(node, { value, dataset: { filter } }) {
+    if (value === "") return true;
+    const own = node.dataset[filter];
+    return filter === "benchmark" || filter === "category" ? own === value : own.split(" ").includes(value);
+  }
+
+  function update() {
+    const wanted = search.value.toLowerCase();
+    let shown = 0;
+    for (const { node, text } of entries) {
+      node.hidden = !(text.includes(wanted) && choices.every(choice => matches(node, choice)));
+      if (!node.hidden) shown++;
+    }
+    count.textContent = `${shown} of ${entries.length} entries shown`;
+  }
+
+  for (const control of [...choices, search]) control.addEventListener("input", update);
+  filters.hidden = false;
+  update();
+})();
+</script>
+</section>

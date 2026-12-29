@@ -1,0 +1,27 @@
+{# A table that scrolls inside its own container. `rows` are lists of cells, each a string or a
+   `TableCell`. Columns are aligned for numbers, except those whose indexes are in `text_columns`.
+   The rows whose indexes are in `strong_rows` stand out. #}
+{% macro data_table(caption, header, rows, text_columns=(0,), strong_rows=()) %}
+<div class="scroll" role="region" aria-label="{{ caption }}" tabindex="0">
+<table>
+<caption>{{ caption }}</caption>
+<thead>
+<tr>
+{% for name in header %}
+<th scope="col"{% if loop.index0 in text_columns %} class="text"{% endif %}>{{ name }}</th>
+{% endfor %}
+</tr>
+</thead>
+<tbody>
+{% for row in rows %}
+<tr{% if loop.index0 in strong_rows %} class="strong"{% endif %}>
+{% for cell in row %}
+{% set classes = (["text"] if loop.index0 in text_columns else []) + (["small"] if cell is not string and cell.small else []) %}
+<td{% if classes %} class="{{ classes | join(" ") }}"{% endif %}>{{ cell if cell is string else cell.text }}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endmacro %}

@@ -1,0 +1,31 @@
+# Measures how long the size Small really takes: every benchmark once, with both folder arms. About 4 to 5 hours by estimate.
+# Replace the addresses and the model names, then:
+#   uv run memh fetch-data --config configs/measure-small.yaml
+#   uv run memh sizes configs/measure-small.yaml      # the estimates; note them before the run, because it replaces them
+#   uv run memh run configs/measure-small.yaml --report
+#   uv run memh ui configs/measure-small.yaml         # in a second terminal, to watch it
+# After a stop, continue with: uv run memh run configs/measure-small.yaml --resume --report
+run_name: measure-small
+models:
+  agent: { base_url: http://AGENT-HOST:4000/v1, model: AGENT }
+  judge: { base_url: http://JUDGE-HOST:11434/v1, model: JUDGE }
+  gen: { base_url: http://JUDGE-HOST:11434/v1, model: JUDGE }
+arms:
+  - { type: folder, variant: raw }
+  - { type: folder, variant: curated }
+benchmarks:
+  longmemeval: { size: small }
+  locomo: { size: small }
+  memconflict: { size: small }
+  memtrack: { size: small }
+  pmbench: { size: small }
+  triggerbench: { size: small }
+  beam: { size: small }
+  evermembench: { size: small }
+  hipporag: { size: small }
+judge_validation: { n: 20 }    # as the estimates assume
+repeats: 1
+concurrency: 1    # the estimates assume one request at a time
+seed: 1
+judging: after    # so that a server that holds one model at a time does not switch between the two
+stream: true

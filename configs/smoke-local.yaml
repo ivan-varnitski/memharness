@@ -1,0 +1,14 @@
+# First live run (T120): LongMemEval S on the local model, one item per question type, not judged.
+# Run with: memh run configs/smoke-local.yaml --no-judge
+run_name: smoke-local
+models:
+  agent: { base_url: http://127.0.0.1:4000/v1, model: coder }
+  # Not used with --no-judge; the judge may not be the agent model.
+  judge: { base_url: http://127.0.0.1:4000/v1, model: unset-judge }
+arms:
+  - { type: folder, variant: raw }
+benchmarks:
+  longmemeval: { setting: S, n_per_type: 1 }
+repeats: 1
+concurrency: 1    # the local server answers one request at a time
+seed: 1

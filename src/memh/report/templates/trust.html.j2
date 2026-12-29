@@ -1,0 +1,14 @@
+{% from "macros.html.j2" import data_table %}
+<section id="trust">
+<h2>Trust</h2>
+<p class="muted">A cell shows the value, its {{ level }} bootstrap interval in brackets, and n, the number of probes that count for the metric. Grey numbers rest on fewer than {{ small_n }} probes. Fewer false statements are better. For all other metrics, more is better. Where all probes agree, the interval is a single point; that does not make the value certain. Without unanswerable questions, Abstention F1 is 0% if the arm abstained at all, and a dash if it did not.</p>
+{% for table in benchmark_tables %}
+{{ data_table(table.caption, table.header, table.rows) }}
+{% endfor %}
+{% if tag_tables %}
+<p class="muted">A tag's table takes the probes with this tag. An arm's value is the mean over the benchmarks in which it has probes that count for the metric; each of them weighs the same, whatever its number of probes. So arms and columns of a table can rest on different benchmarks, and n can differ.</p>
+{% for table in tag_tables %}
+{{ data_table(table.caption, table.header, table.rows) }}
+{% endfor %}
+{% endif %}
+</section>
